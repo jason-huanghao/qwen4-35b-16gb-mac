@@ -5,23 +5,29 @@
 # sushi refuses a load whose budget does not fit the memory free at that moment, and then keeps running
 # without a model. So this tries the fastest budget first and steps down until one loads.
 #   BUDGET=11 ...        use one budget only (or a list: BUDGET="11.5 11")
-#   CHUNK=4096 ...       read long prompts about 20% faster, write answers about 15% slower
+#   CHUNK=4096 ...       read long prompts 15-28% faster, write answers about 4% slower (sushi main build)
 #   CTX / BIAS / PORT / MODEL override the rest; extra arguments go to `sushi serve`.
 #
-# Faster SSD reads: if a self-built sushi with more SSD readers is at $FAST (scripts/build-sushi-8readers.sh:
-# 1.9.2 + patches/sushi-1.9.2-fill-workers.patch), it is used with READERS readers (default 8, official build uses 4): about +5% decode and
-# +7% prompt reading, byte-identical output. Otherwise the Homebrew sushi is used. SUSHI=<path> forces a binary.
-#   READERS=4 ...        same as the official build
+# Which sushi (SUSHI=<path> forces one), first found wins:
+#   1. MAIN: sushi main built by scripts/build-sushi-main.sh. It has 8 SSD readers built in (PR #763) and newer
+#      Qwen4 kernels: about +6% decode and +2-3% prompt reading over FAST, same tool and code scores.
+#   2. FAST: sushi 1.9.2 built by scripts/build-sushi-8readers.sh, run with READERS SSD readers (default 8;
+#      Homebrew's 1.9.2 uses 4): about +5% decode and +7% prompt reading, byte-identical output.
+#   3. the Homebrew sushi (from 1.9.3 on it has the 8 readers too).
 MODEL=${MODEL:-$HOME/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw}
 PORT=${PORT:-12345}
-FAST=${FAST:-$HOME/src/sushi/zig-out/bin/sushi}   # scripts/build-sushi-8readers.sh builds it
+MAIN=${MAIN:-$HOME/src/sushi-main/zig-out/bin/sushi}
+FAST=${FAST:-$HOME/src/sushi/zig-out/bin/sushi}
 if [[ -z $SUSHI ]]; then
-  if [[ -x $FAST ]]; then
+  if [[ -x $MAIN ]] && $MAIN --version >/dev/null 2>&1; then
+    SUSHI=$MAIN
+  elif [[ -x $FAST ]] && $FAST --version >/dev/null 2>&1; then
     SUSHI=$FAST; export SUSHI_FILL_WORKERS=${READERS:-8}
   else
-    SUSHI=/opt/homebrew/bin/sushi; echo "serve-qwen4: using the Homebrew sushi (fast build not found)"
+    SUSHI=/opt/homebrew/bin/sushi; echo "serve-qwen4: using the Homebrew sushi (no self-built sushi found)"
   fi
 fi
+echo "serve-qwen4: $($SUSHI --version 2>/dev/null | head -1) at $SUSHI"
 budgets=(${=BUDGET:-12 11.5 11})
 
 log=$(mktemp -t sushi-serve) || exit 1

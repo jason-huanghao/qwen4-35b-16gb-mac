@@ -1,0 +1,4 @@
+{"tag": "main_2", "decode_tok_s": 47.13, "tokens": 1977, "wall_tok_s": 43.43, "draft_accept": null, "per_prompt": [52.9, 48.2, 41.6, 41.6, 54.0], "prompt_n": 4940, "prompt_tok_s": 801.9}
+{"tag": "main_2", "prompt_n": 12242, "prompt_tok_s": 856.9}
+fill_gbps=5.60 hits=4089/7687 avg_per_round=1.50 per_draft_pct=60.0% runtime_disabled=false 
+total = 2048.00M  used = 1183.12M  free = 864.88M  (encrypted)

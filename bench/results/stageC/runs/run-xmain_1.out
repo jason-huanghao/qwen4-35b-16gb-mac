@@ -1,0 +1,4 @@
+{"tag": "xmain_1", "decode_tok_s": 27.22, "tokens": 2000, "wall_tok_s": 25.98, "draft_accept": null, "per_prompt": [29.4, 23.7, 30.0, 28.4, 25.8], "prompt_n": 4940, "prompt_tok_s": 825.9}
+{"tag": "xmain_1", "prompt_n": 12244, "prompt_tok_s": 895.4}
+fill_gbps=4.12 hits=251/320 
+total = 2048.00M  used = 1135.12M  free = 912.88M  (encrypted)

@@ -1,0 +1,4 @@
+{"tag": "m3_3", "decode_tok_s": 48.04, "tokens": 1934, "wall_tok_s": 44.11, "draft_accept": null, "per_prompt": [52.5, 45.5, 47.0, 42.7, 53.2], "prompt_n": 4940, "prompt_tok_s": 802.5}
+{"tag": "m3_3", "prompt_n": 11914, "prompt_tok_s": 858.2}
+fill_gbps=4.49 hits=688/753 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1159.12M  free = 888.88M  (encrypted)

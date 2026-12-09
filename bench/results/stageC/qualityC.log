@@ -1,0 +1,21 @@
+== qfw8_1
+fw8_1c code6: FAIL 14000 tok 312s length
+fw8_1c TOTAL 3/6, cut off 1, 19558 tokens, 7.4 min
+fill_gbps=3.34 hits=622/626 avg_per_round=1.12 per_draft_pct=59.7% runtime_disabled=false 
+total = 2048.00M  used = 1056.06M  free = 991.94M  (encrypted)
+== qmain_1
+main_1c code6: PASS 3240 tok 68s stop
+main_1c TOTAL 3/6, cut off 0, 11178 tokens, 4.0 min
+fill_gbps=4.37 hits=748/775 avg_per_round=1.19 per_draft_pct=59.7% runtime_disabled=false 
+total = 2048.00M  used = 1056.06M  free = 991.94M  (encrypted)
+== qfw8_2
+fw8_2c code6: FAIL 1285 tok 33s stop
+fw8_2c TOTAL 4/6, cut off 0, 8499 tokens, 3.5 min
+fill_gbps=2.14 hits=734/740 avg_per_round=1.38 per_draft_pct=44.2% runtime_disabled=false 
+total = 2048.00M  used = 1166.62M  free = 881.38M  (encrypted)
+== qmain_2
+main_2c code6: PASS 1766 tok 43s stop
+main_2c TOTAL 4/6, cut off 0, 10343 tokens, 3.9 min
+fill_gbps=3.62 hits=629/643 avg_per_round=1.22 per_draft_pct=51.1% runtime_disabled=false 
+total = 2048.00M  used = 1158.62M  free = 889.38M  (encrypted)
+QUALC_DONE

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "tool1",
+  "ok": true,
+  "tokens": 39,
+  "secs": 3.0,
+  "finish": "tool_calls",
+  "reply": "[{\"id\": \"call_d811f6ee71d08fe8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Munich\\\",\\\"unit\\\":\\\"c\\\"}\"}}]"
+ },
+ {
+  "id": "tool2",
+  "ok": true,
+  "tokens": 74,
+  "secs": 3.1,
+  "finish": "tool_calls",
+  "reply": "[{\"id\": \"call_00927306ddc18e81_1\", \"type\": \"function\", \"function\": {\"name\": \"create_event\", \"arguments\": \"{\\\"title\\\":\\\"牙医预约\\\",\\\"date\\\":\\\"2026-12-11\\\",\\\"start\\\":\\\"15:30\\\",\\\"minutes\\\":45}\"}}]"
+ },
+ {
+  "id": "tool3",
+  "ok": true,
+  "tokens": 41,
+  "secs": 2.4,
+  "finish": "tool_calls",
+  "reply": "[{\"id\": \"call_fab2ebc86d2221b5_2\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"pattern\\\":\\\"*.pdf\\\",\\\"folder\\\":\\\"~/Documents/tax\\\"}\"}}]"
+ },
+ {
+  "id": "tool4",
+  "ok": true,
+  "tokens": 37,
+  "secs": 2.3,
+  "finish": "tool_calls",
+  "reply": "[{\"id\": \"call_92bbfecda18ab287_3\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"东京\\\",\\\"unit\\\":\\\"f\\\"}\"}}]"
+ },
+ {
+  "id": "tool5",
+  "ok": true,
+  "tokens": 43,
+  "secs": 2.9,
+  "finish": "stop",
+  "reply": "12 times 12 is **144**.\n\nThis is a basic multiplication problem. You can also think of it as 12 squared (12²), which equals 144."
+ },
+ {
+  "id": "tool6",
+  "ok": true,
+  "tokens": 73,
+  "secs": 3.3,
+  "finish": "tool_calls",
+  "reply": "[{\"id\": \"call_1d399072abb3a357_4\", \"type\": \"function\", \"function\": {\"name\": \"create_event\", \"arguments\": \"{\\\"title\\\":\\\"Project Review\\\",\\\"date\\\":\\\"2027-01-04\\\",\\\"start\\\":\\\"09:00\\\",\\\"minutes\\\":90}\"}}]"
+ }
+]

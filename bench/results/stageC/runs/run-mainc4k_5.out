@@ -1,0 +1,4 @@
+{"tag": "mainc4k_5", "decode_tok_s": 46.18, "tokens": 1983, "wall_tok_s": 42.65, "draft_accept": null, "per_prompt": [51.6, 47.1, 46.0, 41.2, 46.2], "prompt_n": 4940, "prompt_tok_s": 932.9}
+{"tag": "mainc4k_5", "prompt_n": 12239, "prompt_tok_s": 1107.0}
+fill_gbps=4.06 hits=286/320 avg_per_round=1.73 per_draft_pct=61.3% runtime_disabled=false 
+total = 2048.00M  used = 1039.12M  free = 1008.88M  (encrypted)

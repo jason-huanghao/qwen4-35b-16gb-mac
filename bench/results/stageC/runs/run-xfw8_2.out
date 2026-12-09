@@ -1,0 +1,4 @@
+{"tag": "xfw8_2", "decode_tok_s": 26.19, "tokens": 1919, "wall_tok_s": 24.99, "draft_accept": null, "per_prompt": [28.0, 23.5, 28.4, 26.8, 25.1], "prompt_n": 4940, "prompt_tok_s": 803.4}
+{"tag": "xfw8_2", "prompt_n": 12242, "prompt_tok_s": 871.5}
+fill_gbps=3.44 hits=310/320 
+total = 2048.00M  used = 1111.12M  free = 936.88M  (encrypted)

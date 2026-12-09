@@ -1,0 +1,4 @@
+{"tag": "fw8_1", "decode_tok_s": 43.11, "tokens": 1928, "wall_tok_s": 40.16, "draft_accept": null, "per_prompt": [47.6, 46.3, 40.9, 35.6, 46.1], "prompt_n": 4940, "prompt_tok_s": 786.4}
+{"tag": "fw8_1", "prompt_n": 12244, "prompt_tok_s": 842.0}
+fill_gbps=6.22 hits=4147/8177 avg_per_round=1.73 per_draft_pct=51.4% runtime_disabled=false 
+total = 2048.00M  used = 1191.12M  free = 856.88M  (encrypted)
