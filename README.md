@@ -72,12 +72,14 @@ What was tried and **not** adopted (details in `docs/`):
 | Prefill chunk 4096 | 1.9.2: prefill +20%, decode −13%; sushi `main`: prefill +15–28%, decode −4% | kept as an option (`CHUNK=4096`); misses the −3% decode bar |
 | Metal 4 backend (sushi `main`) | same speed as Metal 3 | on by default where supported; nothing to set |
 | Expert pick-tolerance 0.15 / 0.3 | +2% / +5% | under the bar for a lossy change |
+| MTP off past a context length (`--max-mtp-ctx`) | MTP is +11–36% faster at every length up to 30k tokens (MTP 37–46, off 32–35 tok/s) | it never loses, so no ceiling |
+| Budget 11.5 to avoid swap | no swap at 12 either: a full benchmark run wrote 7–18 MiB to disk at 12 GiB; decode −6 to −13% at 11.5 | keep 12 |
 | Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
 | [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
 | [Strata](https://github.com/niko1221/strata) engine, built and run | read-ahead +2–3%, one-read-per-expert file +4% | sushi is ahead on decode and prefill like-for-like |
 | [nanoattention](https://github.com/justrach/nanoattention) | — | needs the whole model resident (48 GB+ RAM); its prefix-cache and n-gram-draft ideas are already in sushi |
 
-The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only 15–20% of decode time; the rest is GPU work.
+The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only about 14% of decode time with sushi `main` (5.4 of 39.6 ms per step); the rest is GPU work. sushi has no expert read-ahead for Qwen4 yet; a perfect one would add at most ~16% to decode, and prefill already reads at 5.9 GB/s against the SSD's ~7 GB/s.
 
 ## Quick start
 
