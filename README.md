@@ -12,7 +12,7 @@ The 4bpw pack is meant for 32 GB+ Macs. Here it runs with [sushi](https://github
 | Fidelity | KLD 0.049 against exact 4bpw, better than the exact 3bpw pack (0.112) |
 | Starting point | 18.9 tok/s with SSD streaming alone: **2.4× faster** after this work |
 
-Upstream contribution from this work: **8 SSD readers for streamed experts in sushi** — PR_URL (details in [Upstream PR](#upstream-pr-more-ssd-readers-in-sushi)).
+Upstream contribution from this work: **8 SSD readers for streamed experts in sushi** — https://github.com/beamivalice/sushi/pull/763 (details in [Upstream PR](#upstream-pr-more-ssd-readers-in-sushi)).
 
 ## How it got from 18.9 to 45 tok/s
 
@@ -118,7 +118,7 @@ In exact mode (`--no-mtp --expert-cache-bias off`) every reply was byte-identica
 
 ## Upstream PR: more SSD readers in sushi
 
-The reader-count finding went upstream as a pull request to sushi `main` (PR_URL). Following sushi's contribution rules it uses no new flag or environment variable: the serving fill pool's default goes from 4 to 8 readers, the memory bill grows by the four extra 64 MiB bounce buffers (on this pack every read goes through them), a new unit test checks that the bill covers both pools, and the tests that pin cache-slot counts move by one slot.
+The reader-count finding went upstream as a pull request to sushi `main` (https://github.com/beamivalice/sushi/pull/763). Following sushi's contribution rules it uses no new flag or environment variable: the serving fill pool's default goes from 4 to 8 readers, the memory bill grows by the four extra 64 MiB bounce buffers (on this pack every read goes through them), a new unit test checks that the bill covers both pools, and the tests that pin cache-slot counts move by one slot.
 
 Measured with sushi's own `tests/bench.sh --rungs 4k,8k`, deployed flags, arms A B B A (A = `main` 931b63c, B = the PR), means of two runs:
 
