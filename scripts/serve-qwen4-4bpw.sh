@@ -6,6 +6,9 @@
 # without a model. So this tries the fastest budget first and steps down until one loads.
 #   BUDGET=11 ...        use one budget only (or a list: BUDGET="11.5 11")
 #   CHUNK=4096 ...       read long prompts 15-28% faster, write answers about 4% slower (sushi main build)
+#   PREFIX_MEM=1GB ...   RAM for reusing repeated prompt prefixes (default 512MB, enough for ~23k tokens).
+#                        sushi's SSD prefix tier is turned off: it rewrites ~/.sushi/kv-cache on every new
+#                        prompt, which wears the SSD. Beyond the RAM cap a prefix is just read again.
 #   CTX / BIAS / PORT / MODEL override the rest; extra arguments go to `sushi serve`.
 #
 # Which sushi (SUSHI=<path> forces one), first found wins:
@@ -42,6 +45,7 @@ for budget in $budgets; do
     --ctx-size ${CTX:-32768} --kv-quant 8 --qwen-gdn 16 --mtp-head-kv-quant \
     --mtp --expert-cache-bias ${BIAS:-low} \
     --prefill-chunk-max ${CHUNK:-2048} \
+    --prefix-cache-disk 0 --prefix-cache-mem ${PREFIX_MEM:-512MB} \
     "$@" > $log 2>&1 &
   pid=$!
   tail -n +1 -f $log &

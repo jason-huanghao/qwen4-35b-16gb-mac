@@ -7,7 +7,7 @@ The 4bpw pack is meant for 32 GB+ Macs. Here it runs with [sushi](https://github
 | | Result |
 |---|---|
 | Decode | **39–47 tok/s** at 32k context depending on the benchmark and sushi build (see below), 31–37 tok/s inside a pi agent session (measured with 1.9.2) |
-| Prompt reading (prefill) | ~780–870 tok/s, up to ~1,100 with `CHUNK=4096`; repeated agent prefixes come from sushi's SSD prefix cache |
+| Prompt reading (prefill) | ~780–870 tok/s, up to ~1,100 with `CHUNK=4096`; repeated agent prefixes are reused from a 512 MB RAM cache (the SSD prefix tier is off to spare the SSD) |
 | RAM | 12 GiB budget; the other ~45 GiB of the pack stay on the SSD |
 | Fidelity | KLD 0.049 against exact 4bpw, better than the exact 3bpw pack (0.112) |
 | Starting point | 18.9 tok/s with SSD streaming alone; 42.4 on the same benchmark after tuning (16k context): **2.2× faster**, before the 8-reader change |
@@ -96,7 +96,9 @@ git clone https://github.com/jason-huanghao/qwen4-35b-16gb-mac && cd qwen4-35b-1
 
 Optional, the fastest build: `./scripts/build-sushi-main.sh` builds sushi `main` at the measured commit (59c28a5, 1.9.3-dev2) into `~/src/sushi-main`, and the serve script then prefers it. It has the 8 SSD readers from the merged PR plus newer Qwen4 kernels: about +6% decode and +2–3% prefill over 1.9.2 with 8 readers. Once Homebrew ships sushi 1.9.3, `brew upgrade sushi` should give the same. The older route, `./scripts/build-sushi-8readers.sh`, builds 1.9.2 with one 9-line patch (`patches/`) so the reader count can be set.
 
-The serve script tries a 12 GiB budget, then 11.5, then 11, because sushi refuses a load that doesn't fit the RAM free at that moment. It prints which sushi it uses. Overrides: `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`, `MAIN`, `FAST`.
+The serve script tries a 12 GiB budget, then 11.5, then 11, because sushi refuses a load that doesn't fit the RAM free at that moment. It prints which sushi it uses. Overrides: `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`, `MAIN`, `FAST`, `PREFIX_MEM`.
+
+**No SSD writes for the prompt cache.** By default sushi saves every new prompt prefix to `~/.sushi/kv-cache` on the SSD (up to 20 GB), so an agent session keeps rewriting the disk. The script passes `--prefix-cache-disk 0` and keeps prefixes in RAM instead (`--prefix-cache-mem 512MB`, `PREFIX_MEM` to change). A 23k-token conversation took 510 MB (267 MB of it the fixed model state), so 512 MB holds one up to about 23k tokens; a longer one is read again (about 27 s at 23k). Measured: a repeated 5.8k-token agent prompt drops from 8.3 s to 1.4 s, and three requests wrote 4 MiB to disk in total. Model weights are only read from the SSD, which does not wear it. A 1 GB RAM cap pushed about 600 MiB into swap, which is SSD writing again, so 512 MB is the default. If you used an earlier version of this script, `rm -rf ~/.sushi/kv-cache` frees the space.
 
 The flags it runs:
 
@@ -123,7 +125,7 @@ Copy `config/models.json` and `config/settings.json` to `~/.pi/agent/`, then run
 - Sampling 0.6 / 0.95 / top-k 20: the server defaults to greedy, which is a poor fit for a thinking model.
 - Thinking level `low` by default (caps thinking at ~2k tokens); `/thinking medium` for harder tasks.
 - Compaction reserve 8192 so a 32k window isn't compacted at half full.
-- A pi smoke test (write `fib.py`, run it, report) finishes in about 9 s; on the second request 4439 of 4533 prompt tokens come from the prefix cache.
+- A pi smoke test (write `fib.py`, run it, report) finishes in about 9 s; on the second request 4439 of 4533 prompt tokens come from the prefix cache (in RAM).
 
 Any other client: base URL `http://127.0.0.1:12345/v1`, model `beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw`, any API key, `reasoning_effort` `low`/`medium`/`xhigh`. One request at a time.
 
