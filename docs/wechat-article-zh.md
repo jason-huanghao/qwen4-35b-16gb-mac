@@ -1,22 +1,28 @@
-# 续篇：我给 sushi 提的 PR 被合并了｜16GB Mac 跑 35B 模型，附一段 Prompt 让 AI 帮你部署
+# 开源了：16GB Mac 跑 35B 大模型的完整方案｜我的 PR 已被 sushi 合并，附一段 Prompt 让 AI 帮你部署
 
-> 上一篇我写了怎么在 16GB 内存的 Mac 上跑 Qwen4-35B-A3B（4bpw），解码约 40 tok/s。这篇是续篇：我继续优化，发现了一个对小内存 Mac 有效的改进，提交给 sushi 引擎，**已经被作者合并进主分支**，我也因此成为 sushi 的贡献者之一。
+> 我把在 16GB 内存的 Mac 上运行 Qwen4-35B-A3B（4bpw）的全部脚本、配置和实测数据整理成了一个 GitHub 仓库，今天正式开源。优化过程中发现的一个改进，我提交给了推理引擎 sushi，**已经被作者合并进主分支**，我也因此成为 sushi 的贡献者之一。
 >
-> 所有脚本、配置和原始数据都已开源：**https://github.com/jason-huanghao/qwen4-35b-16gb-mac**
+> **GitHub：https://github.com/jason-huanghao/qwen4-35b-16gb-mac**
 >
 > 文末有一段 Prompt，复制给你的 AI 编程助手，它就能照着仓库在你的 Mac 上部署好。觉得有用，欢迎去 GitHub 点个 ⭐ Star。
 
 ## 先说结论
 
-- **PR 已合并**：[beamivalice/sushi#763](https://github.com/beamivalice/sushi/pull/763)。把 SSD 读取专家的线程从 4 个改成 8 个，sushi 1.9.2 之后的版本都会带上，16GB Mac 用户升级即可受益。
-- **效果**：用 sushi 自带的测试工具、A-B-B-A 交替对比，**预填充（读提示词）快 5.6%–8.7%**，解码在噪声范围内；在我自己的部署和测试集上，**解码 +5.5%、预填充 +7%**。两种测法下，精确模式的输出都**逐字节相同**，不损失质量。
-- **又对比了三个方案**：Splash、Strata、nanoattention，同等条件下都没有超过 sushi。
-- **最大的收获**：16GB 机器上，速度主要取决于**专家缓存命中率**和**投机解码**，I/O 技巧只能锦上添花。
-- **一键部署**：仓库 README 和本文末尾都有一段 Prompt，发给 Claude Code、Codex、Cursor 等 AI 助手就能部署。
+| 项目 | 内容 |
+|---|---|
+| 开源仓库 | [jason-huanghao/qwen4-35b-16gb-mac](https://github.com/jason-huanghao/qwen4-35b-16gb-mac)：启动脚本、Agent 配置、测试脚本和全部原始数据 |
+| 运行效果 | 16GB Mac 上解码 **40+ tok/s**（32k 上下文），接入 pi 编程 Agent 约 31–37 tok/s |
+| 上游贡献 | [sushi PR #763](https://github.com/beamivalice/sushi/pull/763) **已合并**：SSD 读专家的线程从 4 个改为 8 个 |
+| 改进效果 | 预填充（读提示词）**+5.6% ~ +8.7%**（sushi 官方测试工具），解码在噪声范围内 |
+| 质量影响 | 无：精确模式下输出**逐字节相同** |
+| 谁能受益 | 小内存、SSD 较慢的 Mac；sushi 1.9.2 之后的版本自带 |
+| 对比过的方案 | Splash、Strata、nanoattention，同等条件下都没有超过 sushi |
+| 核心经验 | 16GB 机器上，速度主要取决于**专家缓存命中率**和**投机解码**，I/O 优化只能锦上添花 |
+| 一键部署 | 本文第四节和仓库 README 都有一段 Prompt，发给 Claude Code、Codex、Cursor 等 AI 助手即可 |
 
 ## 一、为什么是"多加几个读线程"
 
-上一篇提到，16GB 放不下整个模型，没命中缓存的专家要从 SSD 现读。我测了这台机器 SSD 的随机读：
+Qwen4-35B-A3B 是 MoE 模型，整个包 57GiB，16GB 内存放不下。sushi 的做法是只把常用的专家缓存在内存里，没命中的从 SSD 现读。我测了这台机器 SSD 的随机读：
 
 - 不走系统缓存时，上限约 **7.1 GB/s**；
 - sushi 平均每次只读约 **0.24MB**，读块这么小时，4 个线程只能跑到 6.3 GB/s，8–16 个线程才能到 6.9–7.1 GB/s。
@@ -95,6 +101,6 @@
 
 **合并的 PR：https://github.com/beamivalice/sushi/pull/763**
 
-如果这两篇文章对你有帮助，请去 GitHub 点个 ⭐ Star，这对我很重要。也欢迎在你的 Mac 上跑一下，把结果分享给我。
+如果这篇文章对你有帮助，请去 GitHub 点个 ⭐ Star，这对我很重要。也欢迎在你的 Mac 上跑一下，把结果分享给我。
 
 *本文数据均为作者在一台 16GB Apple Silicon Mac 上的实测，仅供参考。*
