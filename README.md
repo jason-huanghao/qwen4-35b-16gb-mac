@@ -1,4 +1,4 @@
-# A 35B model on a 16 GB Mac: Qwen4-35B-A3B 4bpw at ~45 tok/s
+# A 35B model on a 16 GB Mac: Qwen4-35B-A3B 4bpw at 40+ tok/s
 
 Run **Qwen4-35B-A3B** (a 35B mixture-of-experts model, ~3B active per token) at its **4-bit** quality on a **16 GB Apple Silicon Mac**, as an everyday local model for chat and for coding agents such as [pi](https://github.com/earendil-works/pi).
 
@@ -6,23 +6,62 @@ The 4bpw pack is meant for 32 GB+ Macs. Here it runs with [sushi](https://github
 
 | | Result |
 |---|---|
-| Decode | **~45 tok/s** (32k context), 31–37 tok/s inside a pi agent session |
+| Decode | **39–45 tok/s** at 32k context depending on the benchmark (see below), 31–37 tok/s inside a pi agent session |
 | Prompt reading (prefill) | ~780–840 tok/s; repeated agent prefixes come from sushi's SSD prefix cache |
 | RAM | 12 GiB budget; the other ~45 GiB of the pack stay on the SSD |
 | Fidelity | KLD 0.049 against exact 4bpw, better than the exact 3bpw pack (0.112) |
-| Starting point | 18.9 tok/s with SSD streaming alone: **2.4× faster** after this work |
+| Starting point | 18.9 tok/s with SSD streaming alone; 42.4 on the same benchmark after tuning (16k context): **2.2× faster**, before the 8-reader change |
 
-Upstream contribution from this work: **8 SSD readers for streamed experts in sushi** — https://github.com/beamivalice/sushi/pull/763 (details in [Upstream PR](#upstream-pr-more-ssd-readers-in-sushi)).
+Upstream contribution from this work: **8 SSD readers for streamed experts in sushi**, [merged](https://github.com/beamivalice/sushi/pull/763) into sushi `main` on 2026-12-09 (details in [Upstream PR](#upstream-pr-more-ssd-readers-in-sushi)).
 
-## How it got from 18.9 to 45 tok/s
+## Deploy it with your AI agent
+
+Paste this into a coding agent that can run commands on your Mac (Claude Code, Codex, Cursor, pi, …):
+
+```text
+Deploy the local LLM from https://github.com/jason-huanghao/qwen4-35b-16gb-mac on this Mac by following its README.
+1. Check first and stop to tell me if any fails: Apple Silicon chip, 16 GB RAM or more, at least 70 GB free disk, Homebrew installed.
+2. Install sushi with Homebrew (version 1.9.2 or newer) and clone the repo. Tell me the size before you download the
+   model beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw (about 57 GiB) with `sushi pull`.
+3. Do not run sudo or type my password. Ask me to run `sudo sysctl iogpu.wired_limit_mb=12288` myself in a terminal
+   (it resets at every reboot); if I decline, serve with BUDGET=10 CTX=16384 instead.
+4. Start ./scripts/serve-qwen4-4bpw.sh in the background and wait for "Model ready". If the load is refused for lack of
+   memory, list the apps using the most memory and ask me to quit them, then retry.
+5. Verify: `curl http://127.0.0.1:12345/v1/models`, then one short chat request; report the decode speed.
+6. Tell me how to point pi or another OpenAI-compatible client at it (README section "Use it from pi").
+Optional: if `sushi --version` is 1.9.2 exactly, offer to run ./scripts/build-sushi-8readers.sh (about 5 minutes,
+needs the Xcode command-line tools) for faster SSD reads; newer sushi releases already have them.
+```
+
+中文版（发给你的 AI 编程助手即可）：
+
+```text
+请按照 https://github.com/jason-huanghao/qwen4-35b-16gb-mac 的 README，在这台 Mac 上部署本地大模型：
+1. 先检查：Apple Silicon 芯片、内存 16GB 及以上、可用磁盘至少 70GB、已装 Homebrew。有任何一项不满足，先停下来告诉我。
+2. 用 Homebrew 安装 sushi（1.9.2 及以上），克隆仓库。下载模型 beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw（约 57GiB，
+   用 `sushi pull`）之前先告诉我大小。
+3. 不要执行 sudo，也不要替我输入密码。请让我自己在终端运行 `sudo sysctl iogpu.wired_limit_mb=12288`（每次重启后失效）；
+   如果我不想运行，就改用 BUDGET=10 CTX=16384 启动。
+4. 在后台运行 ./scripts/serve-qwen4-4bpw.sh，等到出现 "Model ready"。如果因为内存不够加载失败，列出最占内存的应用，
+   请我关掉后再试。
+5. 验证：`curl http://127.0.0.1:12345/v1/models`，再发一条简短对话，告诉我解码速度。
+6. 告诉我怎么在 pi 或其他 OpenAI 兼容客户端里接入（README 的 "Use it from pi" 一节）。
+可选：如果 `sushi --version` 正好是 1.9.2，问我要不要运行 ./scripts/build-sushi-8readers.sh（约 5 分钟，需要 Xcode
+命令行工具）获得更快的 SSD 读取；之后的 sushi 新版本已经自带。
+```
+
+## How it got from 18.9 to 40+ tok/s
 
 | Step | Decode tok/s | What it does |
 |---|---:|---|
 | SSD streaming, 10 GiB, exact | 18.9 | experts that don't fit in RAM are read from the SSD when routed |
 | + MTP speculative decoding | 28.1 | the checkpoint's own draft head proposes tokens; output identical to exact |
 | + expert-cache bias `low` | 37.7 | the router slightly prefers experts already in RAM (KLD 0.049) |
-| + 12 GiB budget, prefill chunk 2048 | 43.4 | more experts cached; chunk size keeps 32k context fitting |
-| + 8 SSD readers instead of 4 | **44.9** | the SSD needs 8+ parallel reads at sushi's ~0.24 MB read size; prefill +7%, output byte-identical |
+| + 12 GiB budget | 42.4 | more experts cached (16k context) |
+| 32k context, prefill chunk 2048 (deployed) | 38.7 | chunk size keeps 32k context fitting next to the 12 GiB budget |
+| + 8 SSD readers instead of 4 | +5.5% | the SSD needs 8+ parallel reads at sushi's ~0.24 MB read size; prefill +7%, output byte-identical |
+
+The rows down to 38.7 come from one matrix of five 400-token generations. Later rounds used longer generations, on which the deployed setup runs at 43.4 tok/s with the official build and **44.9** with 8 readers; compare rows only within one benchmark.
 
 What was tried and **not** adopted (details in `docs/`):
 
@@ -53,7 +92,7 @@ git clone https://github.com/jason-huanghao/qwen4-35b-16gb-mac && cd qwen4-35b-1
 ./scripts/serve-qwen4-4bpw.sh                       # OpenAI-compatible API on 127.0.0.1:12345
 ```
 
-Optional, the last +5% decode / +7% prefill: `./scripts/build-sushi-8readers.sh` builds sushi 1.9.2 from source with one 9-line patch (`patches/`) so the reader count can be set; the serve script then uses it with 8 readers. Until the upstream change lands, this is the only way to get it.
+Optional, the last +5% decode / +7% prefill: the change is merged upstream and ships in the first sushi release after 1.9.2, so `brew upgrade sushi` will bring it. On 1.9.2, `./scripts/build-sushi-8readers.sh` builds sushi from source with one 9-line patch (`patches/`) so the reader count can be set; the serve script then uses it with 8 readers.
 
 The serve script tries a 12 GiB budget, then 11.5, then 11, because sushi refuses a load that doesn't fit the RAM free at that moment. Overrides: `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`.
 
@@ -118,7 +157,7 @@ In exact mode (`--no-mtp --expert-cache-bias off`) every reply was byte-identica
 
 ## Upstream PR: more SSD readers in sushi
 
-The reader-count finding went upstream as a pull request to sushi `main` (https://github.com/beamivalice/sushi/pull/763). Following sushi's contribution rules it uses no new flag or environment variable: the serving fill pool's default goes from 4 to 8 readers, the memory bill grows by the four extra 64 MiB bounce buffers (on this pack every read goes through them), a new unit test checks that the bill covers both pools, and the tests that pin cache-slot counts move by one slot.
+The reader-count finding went upstream as a pull request to sushi `main`, [beamivalice/sushi#763](https://github.com/beamivalice/sushi/pull/763), merged on 2026-12-09. Following sushi's contribution rules it uses no new flag or environment variable: the serving fill pool's default goes from 4 to 8 readers, the memory bill grows by the four extra 64 MiB bounce buffers (on this pack every read goes through them), a new unit test checks that the bill covers both pools, and the tests that pin cache-slot counts move by one slot.
 
 Measured with sushi's own `tests/bench.sh --rungs 4k,8k`, deployed flags, arms A B B A (A = `main` 931b63c, B = the PR), means of two runs:
 
