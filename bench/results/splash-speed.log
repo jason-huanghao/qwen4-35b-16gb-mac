@@ -1,0 +1,6 @@
+{"tag": "splash1", "decode_tok_s": 27.94, "tokens": 1926, "wall_tok_s": 25.88, "draft_accept": 0.646, "per_prompt": [32.5, 26.5, 26.1, 25.4, 29.9], "prompt_n": 4940, "prompt_tok_s": 1401.1}
+{"tag": "splash1", "prompt_n": 12241, "prompt_tok_s": 1130.2}
+{"tag": "splash2", "decode_tok_s": 27.6, "tokens": 1940, "wall_tok_s": 25.59, "draft_accept": 0.775, "per_prompt": [31.5, 25.8, 26.5, 25.3, 29.4], "prompt_n": 4940, "prompt_tok_s": 1420.2}
+{"tag": "splash2", "prompt_n": 12245, "prompt_tok_s": 1127.6}
+{"tag": "splash3", "decode_tok_s": 28.14, "tokens": 1995, "wall_tok_s": 26.09, "draft_accept": 0.79, "per_prompt": [36.7, 27.4, 26.3, 23.5, 29.9], "prompt_n": 4940, "prompt_tok_s": 1422.5}
+{"tag": "splash3", "prompt_n": 12242, "prompt_tok_s": 1134.4}

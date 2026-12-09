@@ -1,0 +1,101 @@
+== P1a: --ctx-size 32768 --prefill-chunk-max 2048
+{"tag": "P1a", "decode_tok_s": 40.83, "tokens": 2000, "per_prompt": [46.1, 43.1, 36.8, 33.8, 48.0], "prompt_n": 4940, "prompt_tok_s": 696.0}
+{"tag": "P1a", "prompt_n": 12239, "prompt_tok_s": 767.5}
+fill_gbps=3.14 hits=609/628 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 3072.00M  used = 1974.12M  free = 1097.88M  (encrypted)
+== P2a: --ctx-size 24576 --prefill-chunk-max 4096
+P2a: did not start
+[expert-stream] route forward=352 rows=1 probe=true linear n=30 build_ms=0.00 xwait_ms=20.24 idswait_ms=6.71 read_ms=0.01 full n=10 build_ms=0.00 xwait_ms=5.39 idswait_ms=3.05 read_ms=0.00
+[expert-stream] forward=384 rows=4 wall_ms=57.6 route_ms=54.0 fill_ms=0.0 compute_ms=0.1 other_ms=3.5 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=672/672 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=13.878 reshuffled_gb=0.000 reads=16353 reads_direct=0 issued_gb=13.970 pread_s=8.08 fill_s=2.59
+[expert-stream] route forward=384 rows=4 probe=false linear n=30 build_ms=0.01 xwait_ms=0.00 idswait_ms=45.31 read_ms=0.00 full n=10 build_ms=0.00 xwait_ms=0.00 idswait_ms=8.69 read_ms=0.00
+[expert-stream] forward=416 rows=2 wall_ms=41.1 route_ms=37.5 fill_ms=0.0 compute_ms=0.1 other_ms=3.5 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=478/478 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=13.878 reshuffled_gb=0.000 reads=16353 reads_direct=0 issued_gb=13.970 pread_s=8.08 fill_s=2.59
+[expert-stream] route forward=416 rows=2 probe=true linear n=30 build_ms=0.01 xwait_ms=19.41 idswait_ms=9.24 read_ms=0.01 full n=10 build_ms=0.00 xwait_ms=5.79 idswait_ms=3.06 read_ms=0.00
+[mtp] cost table: bucket <2k measured w2:41.63/3 (ms/tok) replaces the fitted surface (scale 0.0163 at w2)
+[warm] stages: narrow=6645ms(1p,121f) wide=409ms(0p,6f) beside=1156ms(0p,3f) longest=4965ms(0p,13f,7.71GB) narrow_after=2971ms(0p,33f) packed_gather=3ms(0p) sampled=1028ms(0p,21f) indexer=1982ms(0p,20f) joined_rounds=4512ms(0p,83f) image=507ms(0p,10f)
+[warm] served requests to 4097 tokens with the MTP head: 1 pipelines in 24179 ms (7000 ms across the budget, joined and with an image)
+[pipelines] manifest a782757836fc7e36-a564a752f3b0770e written: 841 recipes
+[pipelines] binary archive a782757836fc7e36-a564a752f3b0770e written: 823 pipelines in 1180 ms
+[expert-stream] forward=448 rows=255 wall_ms=1.3 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=1.3 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=13.878 reshuffled_gb=0.000 reads=16353 reads_direct=0 issued_gb=13.970 pread_s=8.08 fill_s=2.59
+[expert-stream] route forward=448 rows=255 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[ledger] --ctx-size of 24576 tokens needs 398 MB beside the model bill of 11354 MB at a prefill chunk of 4096 rows; the budget of 11719 MB leaves 365 MB, which holds 22032 tokens; a prefill chunk of 2048 rows holds it: pass --prefill-chunk-max 2048
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== P3a: --ctx-size 16384 --prefill-chunk-max 4096
+P3a: did not start
+[expert-stream] cache warm complete: slots=90/113 per layer, layers=40, bytes=5717606400, elapsed_ms=1135
+[ledger] budget 11721 MB (the planning ceiling less what MLX and the other models hold); the load holds 10225 MB so far
+[qsa-select] engaged (split G=16 S=1 nb=24576 k=512 tg=512)
+[qsa-select] engaged (S=1 nb=513 k=512 tg=1024)
+[qsa-select] engaged (S=16 nb=513 k=512 tg=1024)
+[qwen4-plan] loaded cached envelope (140197 KB scratch, 9478 KB host ring, 3 wide widths) in 77 ms; skipped dry probes
+[prefill] chunk 4096 fixed at load (min 512, max 4096), 2048 beside a decoding request
+[warm] qwen4 trunk warmup skipped: the manifest holds all trunk pipelines
+Warmup complete (0 ms).
+[spec-warmup] skipped: the manifest holds all verify, group and head pipelines
+[warm] the chunk is the 4096 rows the load fixed on its ledger
+[warm] served requests skipped: the manifest holds a complete served warm of 4096-row chunks to 4097 tokens with the MTP head, and made every pipeline it makes
+[ledger] --ctx-size of 16384 tokens needs 293 MB beside the model bill of 11469 MB at a prefill chunk of 4096 rows; the budget of 11721 MB leaves 251 MB, which holds 13167 tokens; a prefill chunk of 2048 rows holds it: pass --prefill-chunk-max 2048
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== P4a: --ctx-size 16384 --prefill-chunk-max 8192
+P4a: did not start
+[nax-sdpa] force_fused dispatch engaged: qL=512 kL=512 Hq=16 Hkv=2 hd=256
+[qsa-attn] engaged (S=33 kv=16512 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=1056)
+[expert-stream] forward=64 rows=31 wall_ms=1.8 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=1.8 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.721 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.721 pread_s=2.59 fill_s=1.04
+[expert-stream] route forward=64 rows=31 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[expert-stream] forward=128 rows=4095 wall_ms=4.8 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=4.8 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.721 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.721 pread_s=2.59 fill_s=1.04
+[expert-stream] route forward=128 rows=4095 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[prefill] chunk 4096 fixed at load (min 512, max 8192), 2048 beside a decoding request
+[warm] qwen4 trunk warmup skipped: the manifest holds all trunk pipelines
+Warmup complete (0 ms).
+[spec-warmup] skipped: the manifest holds all verify, group and head pipelines
+[warm] the chunk is the 4096 rows the load fixed on its ledger
+[warm] served requests skipped: the manifest holds a complete served warm of 4096-row chunks to 4097 tokens with the MTP head, and made every pipeline it makes
+[ledger] --ctx-size of 16384 tokens needs 293 MB beside the model bill of 11470 MB at a prefill chunk of 4096 rows; the budget of 11721 MB leaves 251 MB, which holds 13160 tokens; a prefill chunk of 2048 rows holds it: pass --prefill-chunk-max 2048
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== P1b: --ctx-size 32768 --prefill-chunk-max 2048
+{"tag": "P1b", "decode_tok_s": 45.13, "tokens": 1971, "per_prompt": [47.7, 44.3, 42.8, 41.4, 50.4], "prompt_n": 4940, "prompt_tok_s": 725.6}
+{"tag": "P1b", "prompt_n": 12243, "prompt_tok_s": 771.2}
+fill_gbps=3.75 hits=718/767 avg_per_round=1.31 per_draft_pct=81.0% runtime_disabled=false 
+total = 3072.00M  used = 2089.31M  free = 982.69M  (encrypted)
+== P2b: --ctx-size 24576 --prefill-chunk-max 4096
+{"tag": "P2b", "decode_tok_s": 41.4, "tokens": 2000, "per_prompt": [42.6, 37.3, 40.9, 39.2, 48.6], "prompt_n": 4940, "prompt_tok_s": 828.9}
+{"tag": "P2b", "prompt_n": 11910, "prompt_tok_s": 985.5}
+fill_gbps=5.13 hits=4423/8127 avg_per_round=1.14 per_draft_pct=80.0% runtime_disabled=false 
+total = 3072.00M  used = 1814.75M  free = 1257.25M  (encrypted)
+== P3b: --ctx-size 16384 --prefill-chunk-max 4096
+P3b: did not start
+[expert-stream] cache warm complete: slots=90/113 per layer, layers=40, bytes=5717606400, elapsed_ms=1110
+[ledger] budget 11749 MB (the planning ceiling less what MLX and the other models hold); the load holds 10225 MB so far
+[qsa-select] engaged (split G=16 S=1 nb=24576 k=512 tg=512)
+[qsa-select] engaged (S=1 nb=513 k=512 tg=1024)
+[qsa-select] engaged (S=16 nb=513 k=512 tg=1024)
+[qwen4-plan] loaded cached envelope (140197 KB scratch, 9478 KB host ring, 3 wide widths) in 26 ms; skipped dry probes
+[prefill] chunk 4096 fixed at load (min 512, max 4096), 2048 beside a decoding request
+[warm] qwen4 trunk warmup skipped: the manifest holds all trunk pipelines
+Warmup complete (0 ms).
+[spec-warmup] skipped: the manifest holds all verify, group and head pipelines
+[warm] the chunk is the 4096 rows the load fixed on its ledger
+[warm] served requests skipped: the manifest holds a complete served warm of 4096-row chunks to 4097 tokens with the MTP head, and made every pipeline it makes
+[ledger] --ctx-size of 16384 tokens needs 293 MB beside the model bill of 11469 MB at a prefill chunk of 4096 rows; the budget of 11749 MB leaves 279 MB, which holds 15366 tokens; a prefill chunk of 2048 rows holds it: pass --prefill-chunk-max 2048
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== P4b: --ctx-size 16384 --prefill-chunk-max 8192
+P4b: did not start
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=2 S=2048 rd=64
+[qsa-gather] engaged: sushi_qsa_nax_precise S=2048 kv=16512 blocks=512 bk=32 tgmem=2048
+[dtype-trace] qwen4: residual out = bfloat16
+[expert-stream] forward=1 rows=2048 wall_ms=19.1 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=19.1 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.721 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.721 pread_s=2.54 fill_s=1.05
+[expert-stream] route forward=1 rows=2048 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[expert-stream] forward=2 rows=2048 wall_ms=5.3 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=5.3 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.721 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.721 pread_s=2.54 fill_s=1.05
+[expert-stream] route forward=2 rows=2048 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[nax-sdpa] engaged: stock fused sdpa (force_fused) serves hd-256 causal prefill and verify blocks > 8 rows; sushi_attn_p256 causal arm declined
+[nax-sdpa] force_fused dispatch engaged: qL=2048 kL=2048 Hq=16 Hkv=2 hd=256
+[qsa-attn] engaged (S=33 kv=16512 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=1056)
+[mtp-qmv] row-identical affine8 projections engaged
+[qwen4] fused hyper-connection read engaged: hc=4 hidden=2048 lowrank=256 8-bit g64
+[ledger] --ctx-size of 16384 tokens needs 293 MB beside the model bill of 11470 MB at a prefill chunk of 4096 rows; the budget of 11761 MB leaves 291 MB, which holds 16267 tokens; a prefill chunk of 2048 rows holds it: pass --prefill-chunk-max 2048
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+PHASE1_DONE

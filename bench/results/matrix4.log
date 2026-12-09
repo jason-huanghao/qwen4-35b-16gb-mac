@@ -1,0 +1,105 @@
+== c1k: --prefill-chunk-max 1024
+c1k: did not start
+[expert-stream] memory budget 10 GiB -> weights/cache 9.10 GB (trunk 2.66 GB, mtp 0.46 GB, vision 0.00 GB, workspace 0.41 GB, selected 0.01 GB, bounce 0.54 GB, mlx pool 0.00 GB, expert cache 5.02 GB = 79 slots/layer) + serving/KV/arena 1.59 GB = 10.69 GB total
+[vision] off under expert streaming; pass --vision to load the tower (+0.60 GB, -10 slots/layer)
+[spec] Qwen3.8-Flash-Next decodes with MTP (DFlash2: --drafter <path>)
+[preflight] 7.42 GB available of 8.20 GB needed; waiting while memory is still being released
+[preflight] waited 60.0 s (60.0 s in all this load) while memory was released: 7.51 GB read of 8.20 GB needed (began at 7.42 GB), the wait reached its limit while free memory was still rising (0.5 s without a rise)
+[preflight] weights 3.0 GB, expert cache 4.7 GB, warmup and context 0.6 GB: needs 8.3 GB (bound by free RAM, 7.5 GB; the GPU memory limit allows 10.9 GB)
+Not enough memory to load this model.
+It needs 8.3 GB, and only 7.5 GB of RAM is free right now (other apps and the system hold the rest); your GPU memory limit would allow 10.9 GB. Free about 0.8 GB more.
+To load it:
+- Quit other apps or unload another model to free about 0.8 GB, then retry: the check reads free memory when the load starts, so a retry sees what you freed.
+- Restart sushi with --memory-budget-gb 7.5 (it is 10; the flag outranks Memory budget (GiB) in Settings): a smaller expert cache, slower decode.
+- Use a smaller pack of this model.
+- Last resort: --skip-mem-preflight (or "Skip the memory check before loading" in Settings) skips this check; the load can then fail later or stall the Mac.
+[scheduler] model load failed: InsufficientMemory
+the model did not load
+== c2k: --prefill-chunk-max 2048
+{"tag": "c2k", "decode_tok_s": 36.12, "tokens": 2000, "per_prompt": [41.2, 33.4, 33.0, 32.2, 43.8], "prompt_n": 4940, "prompt_tok_s": 640.7}
+Traceback (most recent call last):
+  File "<repo>/bench/prefill.py", line 13, in <module>
+    r = json.load(urllib.request.urlopen(req, timeout=1800))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 523, in open
+    response = meth(req, response)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 632, in http_response
+    response = self.parent.error(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 561, in error
+    return self._call_chain(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+fill_gbps=4.13 hits=583/720 avg_per_round=2.00 per_draft_pct=88.9% runtime_disabled=false 
+total = 4096.00M  used = 3247.19M  free = 848.81M  (encrypted)
+== c4k: --prefill-chunk-max 4096
+{"tag": "c4k", "decode_tok_s": 39.48, "tokens": 2000, "per_prompt": [46.4, 38.3, 35.6, 34.0, 46.5], "prompt_n": 4940, "prompt_tok_s": 752.5}
+Traceback (most recent call last):
+  File "<repo>/bench/prefill.py", line 13, in <module>
+    r = json.load(urllib.request.urlopen(req, timeout=1800))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 523, in open
+    response = meth(req, response)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 632, in http_response
+    response = self.parent.error(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 561, in error
+    return self._call_chain(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+fill_gbps=3.76 hits=713/774 avg_per_round=1.75 per_draft_pct=70.0% runtime_disabled=false 
+total = 4096.00M  used = 3260.88M  free = 835.12M  (encrypted)
+== c8k: --prefill-chunk-max 8192 --prefill-chunk-min 512
+c8k: did not start
+[expert-stream] forward=384 rows=3 wall_ms=41.2 route_ms=37.5 fill_ms=0.0 compute_ms=0.1 other_ms=3.6 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=517/517 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=14.976 reshuffled_gb=0.000 reads=22797 reads_direct=0 issued_gb=15.105 pread_s=8.99 fill_s=2.74
+[expert-stream] route forward=384 rows=3 probe=false linear n=30 build_ms=0.01 xwait_ms=0.00 idswait_ms=29.14 read_ms=0.00 full n=10 build_ms=0.00 xwait_ms=0.00 idswait_ms=8.34 read_ms=0.01
+[expert-stream] forward=416 rows=2 wall_ms=41.0 route_ms=37.2 fill_ms=0.0 compute_ms=0.1 other_ms=3.7 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=434/434 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=14.976 reshuffled_gb=0.000 reads=22797 reads_direct=0 issued_gb=15.105 pread_s=8.99 fill_s=2.74
+[expert-stream] route forward=416 rows=2 probe=true linear n=30 build_ms=0.01 xwait_ms=19.48 idswait_ms=8.77 read_ms=0.01 full n=10 build_ms=0.00 xwait_ms=5.81 idswait_ms=3.10 read_ms=0.00
+[mtp] cost table: bucket <2k measured w1:87.18/3,w2:36.05/2 (ms/tok) replaces the fitted surface (scale 0.0135 at w1)
+[mtp] regime gate: two-chunk 104.24 ms/tok vs single 78.91 ms/tok -> two-chunk throttled (period 65)
+[warm] stages: narrow=6365ms(0p,121f) wide=397ms(0p,6f) beside=1152ms(0p,3f) longest=8800ms(0p,13f,10.22GB) narrow_after=2946ms(0p,33f) packed_gather=4ms(0p) sampled=1002ms(0p,19f) indexer=2033ms(0p,20f) joined_rounds=4515ms(0p,85f) image=613ms(0p,12f)
+[warm] served requests to 8193 tokens with the MTP head: 0 pipelines in 27827 ms (7159 ms across the budget, joined and with an image)
+[pipelines] manifest a782757836fc7e36-a564a752f3b0770e written: 833 recipes
+[pipelines] binary archive a782757836fc7e36-a564a752f3b0770e written: 822 pipelines in 1233 ms
+[expert-stream] forward=448 rows=255 wall_ms=3.4 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=3.4 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=14.976 reshuffled_gb=0.000 reads=22797 reads_direct=0 issued_gb=15.105 pread_s=8.99 fill_s=2.74
+[expert-stream] route forward=448 rows=255 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[ledger] --ctx-size of 16384 tokens needs 293 MB beside the model bill of 10086 MB at a prefill chunk of 8192 rows; the budget of 10240 MB leaves 153 MB, which holds 5550 tokens; a prefill chunk of 4096 rows holds it: pass --prefill-chunk-max 4096
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== d3: --prefill-chunk-max 2048 --mtp-max-depth 3
+{"tag": "d3", "decode_tok_s": 33.67, "tokens": 2000, "per_prompt": [41.8, 33.3, 31.0, 28.2, 37.3], "prompt_n": 4940, "prompt_tok_s": 612.0}
+Traceback (most recent call last):
+  File "<repo>/bench/prefill.py", line 13, in <module>
+    r = json.load(urllib.request.urlopen(req, timeout=1800))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 523, in open
+    response = meth(req, response)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 632, in http_response
+    response = self.parent.error(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 561, in error
+    return self._call_chain(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+fill_gbps=3.81 hits=693/751 avg_per_round=1.67 per_draft_pct=55.6% runtime_disabled=false 
+total = 4096.00M  used = 3154.25M  free = 941.75M  (encrypted)
+== d2: --prefill-chunk-max 2048 --mtp-max-depth 2
+{"tag": "d2", "decode_tok_s": 35.87, "tokens": 1964, "per_prompt": [44.0, 35.6, 32.0, 29.9, 41.0], "prompt_n": 4940, "prompt_tok_s": 635.4}
+{"tag": "d2", "prompt_n": 12242, "prompt_tok_s": 657.8}
+fill_gbps=3.85 hits=620/747 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 3072.00M  used = 1497.50M  free = 1574.50M  (encrypted)
+== d4m2: --prefill-chunk-max 2048 --mtp-min-depth 2 --mtp-max-depth 4
+{"tag": "d4m2", "decode_tok_s": 33.78, "tokens": 1949, "per_prompt": [41.7, 31.9, 31.5, 28.1, 38.3], "prompt_n": 4940, "prompt_tok_s": 645.1}
+{"tag": "d4m2", "prompt_n": 12244, "prompt_tok_s": 700.9}
+fill_gbps=3.61 hits=822/887 avg_per_round=1.31 per_draft_pct=47.2% runtime_disabled=false 
+total = 3072.00M  used = 1485.06M  free = 1586.94M  (encrypted)
+MATRIX4_DONE

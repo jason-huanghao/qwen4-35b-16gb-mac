@@ -1,0 +1,103 @@
+== r3base: --prefill-chunk-max 2048
+r3base: did not start
+[expert-stream] memory budget 12 GiB -> weights/cache 11.01 GB (trunk 2.66 GB, mtp 0.46 GB, vision 0.00 GB, workspace 0.41 GB, selected 0.01 GB, bounce 0.54 GB, mlx pool 0.00 GB, expert cache 6.92 GB = 109 slots/layer) + serving/KV/arena 1.83 GB = 12.84 GB total
+[vision] off under expert streaming; pass --vision to load the tower (+0.60 GB, -10 slots/layer)
+[spec] Qwen3.8-Flash-Next decodes with MTP (DFlash2: --drafter <path>)
+[preflight] 8.23 GB available of 9.98 GB needed; waiting while memory is still being released
+[preflight] waited 60.0 s (60.0 s in all this load) while memory was released: 7.99 GB read of 9.98 GB needed (began at 8.23 GB), the wait reached its limit while free memory was still rising (1.5 s without a rise)
+[preflight] weights 3.0 GB, expert cache 6.5 GB, warmup and context 0.5 GB: needs 10.0 GB (bound by free RAM, 7.9 GB; the GPU memory limit allows 10.9 GB)
+Not enough memory to load this model.
+It needs 10.0 GB, and only 7.9 GB of RAM is free right now (other apps and the system hold the rest); your GPU memory limit would allow 10.9 GB. Free about 2.1 GB more.
+To load it:
+- Quit other apps or unload another model to free about 2.1 GB, then retry: the check reads free memory when the load starts, so a retry sees what you freed.
+- Restart sushi with --memory-budget-gb 7.9 (it is 12; the flag outranks Memory budget (GiB) in Settings): a smaller expert cache, slower decode.
+- Use a smaller pack of this model.
+- Last resort: --skip-mem-preflight (or "Skip the memory check before loading" in Settings) skips this check; the load can then fail later or stall the Mac.
+[scheduler] model load failed: InsufficientMemory
+the model did not load
+== pf65: --prefill-chunk-max 2048 --ssd-prefetch 65
+pf65: did not start
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 39ms
+  loaded 248044 vocab entries in 6ms
+  loaded 247587 merges in 13ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+--ssd-prefetch has no effect on this model: it has no expert prefetcher; drop the flag
+[scheduler] model load failed: LaunchFlagUnsupported
+the model did not load
+== pf90: --prefill-chunk-max 2048 --ssd-prefetch 90
+pf90: did not start
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 37ms
+  loaded 248044 vocab entries in 7ms
+  loaded 247587 merges in 13ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+--ssd-prefetch has no effect on this model: it has no expert prefetcher; drop the flag
+[scheduler] model load failed: LaunchFlagUnsupported
+the model did not load
+== pf65d3: --prefill-chunk-max 2048 --ssd-prefetch 65 --mtp-max-depth 3
+pf65d3: did not start
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 38ms
+  loaded 248044 vocab entries in 6ms
+  loaded 247587 merges in 13ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+--ssd-prefetch has no effect on this model: it has no expert prefetcher; drop the flag
+[scheduler] model load failed: LaunchFlagUnsupported
+the model did not load
+== pf65d4: --prefill-chunk-max 2048 --ssd-prefetch 65 --mtp-max-depth 4
+pf65d4: did not start
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 39ms
+  loaded 248044 vocab entries in 7ms
+  loaded 247587 merges in 12ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+--ssd-prefetch has no effect on this model: it has no expert prefetcher; drop the flag
+[scheduler] model load failed: LaunchFlagUnsupported
+the model did not load
+== pf65c4k: --prefill-chunk-max 4096 --prefill-chunk-min 512 --ssd-prefetch 65
+pf65c4k: did not start
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 45ms
+  loaded 248044 vocab entries in 6ms
+  loaded 247587 merges in 17ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+--ssd-prefetch has no effect on this model: it has no expert prefetcher; drop the flag
+[scheduler] model load failed: LaunchFlagUnsupported
+the model did not load
+MATRIX3_DONE

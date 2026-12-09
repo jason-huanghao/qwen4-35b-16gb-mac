@@ -1,0 +1,4 @@
+{"tag": "xoff_2", "decode_tok_s": 26.16, "tokens": 1919, "wall_tok_s": 24.89, "draft_accept": null, "per_prompt": [28.1, 23.6, 28.1, 26.7, 24.9], "prompt_n": 4940, "prompt_tok_s": 769.0}
+{"tag": "xoff_2", "prompt_n": 12242, "prompt_tok_s": 839.5}
+fill_gbps=3.86 hits=259/320 
+total = 2048.00M  used = 1323.75M  free = 724.25M  (encrypted)

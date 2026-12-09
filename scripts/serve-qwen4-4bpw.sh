@@ -1,0 +1,59 @@
+#!/bin/zsh
+# Qwen4-35B-A3B STQ-4bpw on a 16 GB Apple Silicon Mac: SSD expert streaming + MTP + low expert-cache bias.
+# Needs the GPU wired limit raised first (resets at every reboot):  sudo sysctl iogpu.wired_limit_mb=12288
+#
+# sushi refuses a load whose budget does not fit the memory free at that moment, and then keeps running
+# without a model. So this tries the fastest budget first and steps down until one loads.
+#   BUDGET=11 ...        use one budget only (or a list: BUDGET="11.5 11")
+#   CHUNK=4096 ...       read long prompts about 20% faster, write answers about 15% slower
+#   CTX / BIAS / PORT / MODEL override the rest; extra arguments go to `sushi serve`.
+#
+# Faster SSD reads: if a self-built sushi with more SSD readers is at $FAST (scripts/build-sushi-8readers.sh:
+# 1.9.2 + patches/sushi-1.9.2-fill-workers.patch), it is used with READERS readers (default 8, official build uses 4): about +5% decode and
+# +7% prompt reading, byte-identical output. Otherwise the Homebrew sushi is used. SUSHI=<path> forces a binary.
+#   READERS=4 ...        same as the official build
+MODEL=${MODEL:-$HOME/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw}
+PORT=${PORT:-12345}
+FAST=${FAST:-$HOME/src/sushi/zig-out/bin/sushi}   # scripts/build-sushi-8readers.sh builds it
+if [[ -z $SUSHI ]]; then
+  if [[ -x $FAST ]]; then
+    SUSHI=$FAST; export SUSHI_FILL_WORKERS=${READERS:-8}
+  else
+    SUSHI=/opt/homebrew/bin/sushi; echo "serve-qwen4: using the Homebrew sushi (fast build not found)"
+  fi
+fi
+budgets=(${=BUDGET:-12 11.5 11})
+
+log=$(mktemp -t sushi-serve) || exit 1
+pid= tail_pid=
+stop() { [[ -n $pid ]] && kill -TERM $pid 2>/dev/null && wait $pid 2>/dev/null; [[ -n $tail_pid ]] && kill $tail_pid 2>/dev/null; pid= tail_pid=; }
+trap 'stop; rm -f $log; exit 130' INT TERM HUP
+
+for budget in $budgets; do
+  : > $log
+  $SUSHI serve --model "$MODEL" --port "$PORT" \
+    --memory-budget-gb $budget \
+    --ctx-size ${CTX:-32768} --kv-quant 8 --qwen-gdn 16 --mtp-head-kv-quant \
+    --mtp --expert-cache-bias ${BIAS:-low} \
+    --prefill-chunk-max ${CHUNK:-2048} \
+    "$@" > $log 2>&1 &
+  pid=$!
+  tail -n +1 -f $log &
+  tail_pid=$!
+  # wait until the model is up, the load is refused, or sushi exits
+  while kill -0 $pid 2>/dev/null; do
+    if grep -q 'Model ready' $log; then
+      echo "serve-qwen4: loaded with a $budget GiB budget on port $PORT"
+      wait $pid; rc=$?
+      pid=; stop; rm -f $log; exit $rc
+    fi
+    grep -qE 'model did not load|model load failed' $log && break
+    sleep 1
+  done
+  sleep 1  # let tail print the reason
+  stop
+  echo "serve-qwen4: no load with a $budget GiB budget"
+done
+rm -f $log
+echo "serve-qwen4: no budget loaded. Close large apps, and after a reboot run: sudo sysctl iogpu.wired_limit_mb=12288" >&2
+exit 1

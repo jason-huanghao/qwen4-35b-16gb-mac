@@ -1,0 +1,4 @@
+{"tag": "w16_3", "decode_tok_s": 44.25, "tokens": 2000, "wall_tok_s": 41.14, "draft_accept": null, "per_prompt": [48.3, 44.1, 39.6, 40.1, 51.5], "prompt_n": 4940, "prompt_tok_s": 791.4}
+{"tag": "w16_3", "prompt_n": 12246, "prompt_tok_s": 846.6}
+fill_gbps=6.30 hits=4181/6914 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 2048.00M  used = 1330.62M  free = 717.38M  (encrypted)

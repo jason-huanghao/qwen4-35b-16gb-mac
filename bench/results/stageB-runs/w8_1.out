@@ -1,0 +1,4 @@
+{"tag": "w8_1", "decode_tok_s": 44.93, "tokens": 2000, "wall_tok_s": 41.67, "draft_accept": null, "per_prompt": [48.4, 44.4, 42.5, 41.5, 48.8], "prompt_n": 4940, "prompt_tok_s": 787.6}
+{"tag": "w8_1", "prompt_n": 12242, "prompt_tok_s": 840.8}
+fill_gbps=3.55 hits=666/677 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1305.69M  free = 742.31M  (encrypted)

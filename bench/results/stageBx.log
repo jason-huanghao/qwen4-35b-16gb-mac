@@ -1,0 +1,25 @@
+== xoff_1
+fill_gbps=3.80 hits=253/320 
+total = 2048.00M  used = 1395.75M  free = 652.25M  (encrypted)
+== xst_1
+fill_gbps=3.78 hits=261/320 
+total = 2048.00M  used = 1371.75M  free = 676.25M  (encrypted)
+== xw8_1
+fill_gbps=4.42 hits=259/320 
+total = 2048.00M  used = 1355.75M  free = 692.25M  (encrypted)
+== xw16_1
+fill_gbps=3.47 hits=313/320 
+total = 2048.00M  used = 1355.75M  free = 692.25M  (encrypted)
+== xoff_2
+fill_gbps=3.86 hits=259/320 
+total = 2048.00M  used = 1323.75M  free = 724.25M  (encrypted)
+== xst_2
+fill_gbps=3.75 hits=258/320 
+total = 2048.00M  used = 1267.75M  free = 780.25M  (encrypted)
+== xw8_2
+fill_gbps=4.48 hits=261/320 
+total = 2048.00M  used = 1267.75M  free = 780.25M  (encrypted)
+== xw16_2
+fill_gbps=3.72 hits=307/320 
+total = 2048.00M  used = 1267.75M  free = 780.25M  (encrypted)
+STAGEB_DONE

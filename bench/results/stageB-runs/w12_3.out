@@ -1,0 +1,4 @@
+{"tag": "w12_3", "decode_tok_s": 44.79, "tokens": 2000, "wall_tok_s": 41.61, "draft_accept": null, "per_prompt": [48.3, 44.9, 42.2, 39.5, 50.8], "prompt_n": 4940, "prompt_tok_s": 786.4}
+{"tag": "w12_3", "prompt_n": 12239, "prompt_tok_s": 845.1}
+fill_gbps=3.38 hits=603/609 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1370.62M  free = 677.38M  (encrypted)

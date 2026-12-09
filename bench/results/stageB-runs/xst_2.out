@@ -1,0 +1,4 @@
+{"tag": "xst_2", "decode_tok_s": 26.2, "tokens": 1919, "wall_tok_s": 24.93, "draft_accept": null, "per_prompt": [27.9, 23.8, 28.2, 26.4, 25.3], "prompt_n": 4940, "prompt_tok_s": 771.4}
+{"tag": "xst_2", "prompt_n": 12241, "prompt_tok_s": 838.4}
+fill_gbps=3.75 hits=258/320 
+total = 2048.00M  used = 1267.75M  free = 780.25M  (encrypted)

@@ -1,0 +1,39 @@
+== low12: --memory-budget-gb 12 --mtp --expert-cache-bias low --prefill-chunk-max 2048
+{"tag": "low12", "decode_tok_s": 42.41, "tokens": 1969, "per_prompt": [47.0, 42.6, 38.2, 37.6, 48.7], "prompt_n": 4940, "prompt_tok_s": 736.1}
+fill_gbps=3.60 hits=589/631 avg_per_round=1.40 per_draft_pct=87.5% runtime_disabled=false 
+total = 2048.00M  used = 1558.94M  free = 489.06M  (encrypted)
+== loop3: --memory-budget-gb 10 --mtp --expert-cache-bias low --loop --loop-depth 3 --prefill-chunk-max 1024
+loop3: did not start
+[sdpa-split] engaged: qL=8 kL=8 Hq=16 Hkv=2
+[sdpa-split] engaged: qL=9 kL=9 Hq=16 Hkv=2
+[expert-stream] forward=96 rows=1 wall_ms=61.1 route_ms=53.8 fill_ms=0.0 compute_ms=0.2 other_ms=7.1 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=559/559 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.75 fill_s=0.67
+[expert-stream] route forward=96 rows=1 probe=true linear n=54 build_ms=0.00 xwait_ms=30.12 idswait_ms=10.80 read_ms=0.01 full n=18 build_ms=0.00 xwait_ms=9.22 idswait_ms=3.68 read_ms=0.01
+[expert-stream] forward=128 rows=2 wall_ms=60.9 route_ms=52.7 fill_ms=0.0 compute_ms=0.2 other_ms=8.0 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=790/790 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.75 fill_s=0.67
+[expert-stream] route forward=128 rows=2 probe=false linear n=54 build_ms=0.01 xwait_ms=0.00 idswait_ms=40.81 read_ms=0.01 full n=18 build_ms=0.00 xwait_ms=0.00 idswait_ms=11.86 read_ms=0.00
+[mtp] prompt-lookup drafts engaged: k=1 suffix=40
+[expert-stream] forward=160 rows=127 wall_ms=211.0 route_ms=175.5 fill_ms=0.0 compute_ms=2.0 other_ms=33.5 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=3176/3176 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.75 fill_s=0.67
+[expert-stream] route forward=160 rows=127 probe=true linear n=54 build_ms=0.00 xwait_ms=128.77 idswait_ms=0.01 read_ms=0.02 full n=18 build_ms=0.00 xwait_ms=46.67 idswait_ms=0.00 read_ms=0.01
+[qsa-select] engaged (S=9 nb=589 k=512 tg=1024)
+[qsa-attn] engaged (S=9 kv=2357 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=288)
+[warm] a 2348-token request at 1024-row chunks asked more than its bill: 265 MB in use at its peak (268 MB held) against its 201 MB bill; the bill misses a term of this pack
+[warm] a served request failed (WarmOverBill: no MLX message); a load on Sushi Cooler does not serve without it
+[scheduler] model load failed: WarmOverBill
+the model did not load
+== loop2c: --memory-budget-gb 10 --mtp --expert-cache-bias low --loop --loop-depth 2 --prefill-chunk-max 1024
+loop2c: did not start
+[sdpa-split] engaged: qL=8 kL=8 Hq=16 Hkv=2
+[sdpa-split] engaged: qL=9 kL=9 Hq=16 Hkv=2
+[expert-stream] forward=96 rows=1 wall_ms=47.9 route_ms=41.7 fill_ms=0.0 compute_ms=0.2 other_ms=6.0 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=432/432 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.76 fill_s=0.69
+[expert-stream] route forward=96 rows=1 probe=true linear n=42 build_ms=0.00 xwait_ms=23.34 idswait_ms=8.50 read_ms=0.01 full n=14 build_ms=0.00 xwait_ms=7.00 idswait_ms=2.85 read_ms=0.01
+[expert-stream] forward=128 rows=2 wall_ms=46.2 route_ms=42.6 fill_ms=0.0 compute_ms=0.2 other_ms=3.4 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=613/613 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.76 fill_s=0.69
+[expert-stream] route forward=128 rows=2 probe=false linear n=42 build_ms=0.01 xwait_ms=0.00 idswait_ms=33.42 read_ms=0.01 full n=14 build_ms=0.00 xwait_ms=0.00 idswait_ms=9.15 read_ms=0.00
+[expert-stream] forward=160 rows=1 wall_ms=48.0 route_ms=41.9 fill_ms=0.0 compute_ms=0.2 other_ms=6.0 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=430/430 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=4.006 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=4.007 pread_s=1.76 fill_s=0.69
+[expert-stream] route forward=160 rows=1 probe=true linear n=42 build_ms=0.00 xwait_ms=23.52 idswait_ms=8.54 read_ms=0.00 full n=14 build_ms=0.00 xwait_ms=7.03 idswait_ms=2.77 read_ms=0.01
+[mtp] prompt-lookup drafts engaged: k=1 suffix=40
+[qsa-select] engaged (S=9 nb=589 k=512 tg=1024)
+[qsa-attn] engaged (S=9 kv=2357 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=288)
+[warm] a 2348-token request at 1024-row chunks asked more than its bill: 193 MB in use at its peak (195 MB held) against its 157 MB bill; the bill misses a term of this pack
+[warm] a served request failed (WarmOverBill: no MLX message); a load on Sushi Cooler does not serve without it
+[scheduler] model load failed: WarmOverBill
+the model did not load
+MATRIX2_DONE

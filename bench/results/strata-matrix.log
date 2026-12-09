@@ -1,0 +1,41 @@
+== sbase_1: STRATA_METAL_CONTIG=0 STRATA_METAL_PREFETCH=0
+{"tag": "sbase_1", "decode_tok_s": 20.73, "tokens": 2000, "wall_tok_s": 18.59, "draft_accept": null, "per_prompt": [23.5, 18.3, 22.4, 21.5, 18.9], "prompt_n": 4940, "prompt_tok_s": 463.9}
+{"tag": "sbase_1", "prompt_n": 12244, "prompt_tok_s": 478.4}
+expert arena 6.50 GB, 3278 slots read-ahead top 0 
+total = 3072.00M  used = 1842.31M  free = 1229.69M  (encrypted)
+== sahead_1: STRATA_METAL_CONTIG=0
+{"tag": "sahead_1", "decode_tok_s": 21.86, "tokens": 2001, "wall_tok_s": 19.85, "draft_accept": null, "per_prompt": [23.6, 19.3, 23.7, 23.6, 20.0], "prompt_n": 4940, "prompt_tok_s": 466.1}
+{"tag": "sahead_1", "prompt_n": 12244, "prompt_tok_s": 488.4}
+expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 3072.00M  used = 2195.38M  free = 876.62M  (encrypted)
+== scontig_1: STRATA_METAL_CONTIG=1
+{"tag": "scontig_1", "decode_tok_s": 23.06, "tokens": 1998, "wall_tok_s": 20.95, "draft_accept": null, "per_prompt": [24.9, 20.9, 23.9, 24.7, 21.5], "prompt_n": 4940, "prompt_tok_s": 479.9}
+{"tag": "scontig_1", "prompt_n": 12244, "prompt_tok_s": 504.3}
+experts read from trunk40.gguf.experts (one request per expert) expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 4096.00M  used = 2383.19M  free = 1712.81M  (encrypted)
+== schunk4k_1: STRATA_METAL_CONTIG=1 STRATA_METAL_PROMPT_CHUNK=4096
+{"tag": "schunk4k_1", "decode_tok_s": 23.16, "tokens": 2000, "wall_tok_s": 20.98, "draft_accept": null, "per_prompt": [24.3, 20.5, 25.3, 24.3, 22.1], "prompt_n": 4940, "prompt_tok_s": 731.8}
+{"tag": "schunk4k_1", "prompt_n": 12243, "prompt_tok_s": 927.7}
+experts read from trunk40.gguf.experts (one request per expert) expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 4096.00M  used = 3151.19M  free = 944.81M  (encrypted)
+== sbase_2: STRATA_METAL_CONTIG=0 STRATA_METAL_PREFETCH=0
+{"tag": "sbase_2", "decode_tok_s": 21.42, "tokens": 2001, "wall_tok_s": 19.2, "draft_accept": null, "per_prompt": [23.9, 18.7, 22.9, 23.3, 19.4], "prompt_n": 4940, "prompt_tok_s": 460.5}
+{"tag": "sbase_2", "prompt_n": 12243, "prompt_tok_s": 472.1}
+expert arena 6.50 GB, 3278 slots read-ahead top 0 
+total = 4096.00M  used = 2266.19M  free = 1829.81M  (encrypted)
+== sahead_2: STRATA_METAL_CONTIG=0
+{"tag": "sahead_2", "decode_tok_s": 21.39, "tokens": 2000, "wall_tok_s": 19.44, "draft_accept": null, "per_prompt": [23.0, 19.5, 22.7, 22.0, 20.2], "prompt_n": 4940, "prompt_tok_s": 468.8}
+{"tag": "sahead_2", "prompt_n": 12241, "prompt_tok_s": 487.3}
+expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 4096.00M  used = 2411.31M  free = 1684.69M  (encrypted)
+== scontig_2: STRATA_METAL_CONTIG=1
+{"tag": "scontig_2", "decode_tok_s": 21.87, "tokens": 1999, "wall_tok_s": 19.9, "draft_accept": null, "per_prompt": [23.3, 20.1, 23.4, 22.4, 20.6], "prompt_n": 4940, "prompt_tok_s": 482.5}
+{"tag": "scontig_2", "prompt_n": 12242, "prompt_tok_s": 507.0}
+experts read from trunk40.gguf.experts (one request per expert) expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 4096.00M  used = 2249.81M  free = 1846.19M  (encrypted)
+== schunk4k_2: STRATA_METAL_CONTIG=1 STRATA_METAL_PROMPT_CHUNK=4096
+{"tag": "schunk4k_2", "decode_tok_s": 22.43, "tokens": 2001, "wall_tok_s": 20.37, "draft_accept": null, "per_prompt": [24.6, 20.3, 23.7, 23.4, 20.8], "prompt_n": 4940, "prompt_tok_s": 721.0}
+{"tag": "schunk4k_2", "prompt_n": 12240, "prompt_tok_s": 927.1}
+experts read from trunk40.gguf.experts (one request per expert) expert arena 6.50 GB, 3278 slots read-ahead top 6 
+total = 4096.00M  used = 2397.12M  free = 1698.88M  (encrypted)
+STRATA_MATRIX_DONE

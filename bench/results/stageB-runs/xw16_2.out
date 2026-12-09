@@ -1,0 +1,4 @@
+{"tag": "xw16_2", "decode_tok_s": 27.25, "tokens": 1919, "wall_tok_s": 26.06, "draft_accept": null, "per_prompt": [28.8, 24.6, 29.4, 27.9, 26.2], "prompt_n": 4940, "prompt_tok_s": 844.2}
+{"tag": "xw16_2", "prompt_n": 12245, "prompt_tok_s": 902.4}
+fill_gbps=3.72 hits=307/320 
+total = 2048.00M  used = 1267.75M  free = 780.25M  (encrypted)

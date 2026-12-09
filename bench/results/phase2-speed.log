@@ -1,0 +1,73 @@
+== dep1: --memory-budget-gb 12 --prefill-chunk-max 2048 --expert-cache-bias low
+dep1: did not start
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=2 S=1024 rd=64
+[qsa-gather] engaged: sushi_qsa_nax_precise S=1024 kv=32768 blocks=512 bk=32 tgmem=2048
+[dtype-trace] qwen4: residual out = bfloat16
+[expert-stream] forward=1 rows=1024 wall_ms=15.0 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=15.0 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.530 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.531 pread_s=3.15 fill_s=1.27
+[expert-stream] route forward=1 rows=1024 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[expert-stream] forward=2 rows=1024 wall_ms=3.4 route_ms=0.0 fill_ms=0.0 compute_ms=0.0 other_ms=3.4 fill_gb=0.000 fill_gbps=0.00 fill_bytes_per_row=0 hits=0/0 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=5.530 reshuffled_gb=0.000 reads=360 reads_direct=0 issued_gb=5.531 pread_s=3.15 fill_s=1.27
+[expert-stream] route forward=2 rows=1024 probe=false linear n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00 full n=0 build_ms=0.00 xwait_ms=0.00 idswait_ms=0.00 read_ms=0.00
+[nax-sdpa] engaged: stock fused sdpa (force_fused) serves hd-256 causal prefill and verify blocks > 8 rows; sushi_attn_p256 causal arm declined
+[nax-sdpa] force_fused dispatch engaged: qL=1024 kL=1024 Hq=16 Hkv=2 hd=256
+[qsa-attn] engaged (S=33 kv=32768 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=1056)
+[mtp-qmv] row-identical affine8 projections engaged
+[qwen4] fused hyper-connection read engaged: hc=4 hidden=2048 lowrank=256 8-bit g64
+[ledger] --ctx-size of 32768 tokens needs 504 MB beside the model bill of 10884 MB at a prefill chunk of 2048 rows; the budget of 11240 MB leaves 356 MB, which holds 21330 tokens; a prefill chunk of 512 rows holds it: pass --prefill-chunk-max 512
+[scheduler] model load failed: ContextDoesNotFit
+the model did not load
+== low1: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias low
+{"tag": "low1", "decode_tok_s": 32.41, "tokens": 2000, "wall_tok_s": 26.45, "draft_accept": null, "per_prompt": [37.1, 30.6, 31.1, 28.4, 36.7], "prompt_n": 4940, "prompt_tok_s": 664.5}
+{"tag": "low1", "prompt_n": 12240, "prompt_tok_s": 834.0}
+fill_gbps=3.58 hits=620/682 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 3072.00M  used = 2025.69M  free = 1046.31M  (encrypted)
+== tol151: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.15
+{"tag": "tol151", "decode_tok_s": 30.94, "tokens": 2000, "wall_tok_s": 28.64, "draft_accept": null, "per_prompt": [33.8, 31.1, 29.0, 27.6, 34.4], "prompt_n": 4940, "prompt_tok_s": 711.0}
+{"tag": "tol151", "prompt_n": 12239, "prompt_tok_s": 730.8}
+fill_gbps=5.12 hits=3933/8535 avg_per_round=1.31 per_draft_pct=70.8% runtime_disabled=false 
+total = 3072.00M  used = 2040.56M  free = 1031.44M  (encrypted)
+== tol301: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.3
+{"tag": "tol301", "decode_tok_s": 38.11, "tokens": 1962, "wall_tok_s": 34.69, "draft_accept": null, "per_prompt": [40.8, 37.9, 35.4, 35.8, 41.0], "prompt_n": 4940, "prompt_tok_s": 784.7}
+{"tag": "tol301", "prompt_n": 12241, "prompt_tok_s": 925.1}
+fill_gbps=3.78 hits=812/893 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 3072.00M  used = 2097.12M  free = 974.88M  (encrypted)
+== dep2: --memory-budget-gb 12 --prefill-chunk-max 2048 --expert-cache-bias low
+{"tag": "dep2", "decode_tok_s": 42.72, "tokens": 1942, "wall_tok_s": 39.06, "draft_accept": null, "per_prompt": [46.3, 42.2, 41.5, 36.2, 49.0], "prompt_n": 4940, "prompt_tok_s": 690.9}
+{"tag": "dep2", "prompt_n": 12243, "prompt_tok_s": 769.5}
+fill_gbps=3.72 hits=729/792 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 3072.00M  used = 1830.62M  free = 1241.38M  (encrypted)
+== low2: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias low
+{"tag": "low2", "decode_tok_s": 36.37, "tokens": 2000, "wall_tok_s": 33.33, "draft_accept": null, "per_prompt": [40.5, 37.6, 32.7, 29.9, 45.1], "prompt_n": 4940, "prompt_tok_s": 766.3}
+{"tag": "low2", "prompt_n": 12247, "prompt_tok_s": 918.6}
+fill_gbps=3.58 hits=789/834 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 3072.00M  used = 1842.69M  free = 1229.31M  (encrypted)
+== tol152: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.15
+{"tag": "tol152", "decode_tok_s": 36.99, "tokens": 1910, "wall_tok_s": 33.64, "draft_accept": null, "per_prompt": [38.8, 37.9, 36.9, 32.7, 38.2], "prompt_n": 4940, "prompt_tok_s": 790.8}
+{"tag": "tol152", "prompt_n": 12243, "prompt_tok_s": 961.4}
+fill_gbps=3.65 hits=881/924 avg_per_round=2.00 per_draft_pct=69.0% runtime_disabled=false 
+total = 3072.00M  used = 1963.44M  free = 1108.56M  (encrypted)
+== tol302: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.3
+{"tag": "tol302", "decode_tok_s": 36.94, "tokens": 1994, "wall_tok_s": 32.38, "draft_accept": null, "per_prompt": [42.3, 41.9, 33.4, 32.8, 36.4], "prompt_n": 4940, "prompt_tok_s": 780.0}
+{"tag": "tol302", "prompt_n": 12242, "prompt_tok_s": 604.5}
+fill_gbps=5.15 hits=3926/8011 avg_per_round=1.31 per_draft_pct=68.0% runtime_disabled=false 
+total = 3072.00M  used = 1881.12M  free = 1190.88M  (encrypted)
+== dep3: --memory-budget-gb 12 --prefill-chunk-max 2048 --expert-cache-bias low
+{"tag": "dep3", "decode_tok_s": 43.89, "tokens": 1960, "wall_tok_s": 40.05, "draft_accept": null, "per_prompt": [47.3, 43.1, 44.0, 36.9, 49.5], "prompt_n": 4940, "prompt_tok_s": 715.3}
+{"tag": "dep3", "prompt_n": 12243, "prompt_tok_s": 786.7}
+fill_gbps=5.24 hits=4185/8171 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 3072.00M  used = 2168.44M  free = 903.56M  (encrypted)
+== low3: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias low
+{"tag": "low3", "decode_tok_s": 41.41, "tokens": 2000, "wall_tok_s": 37.9, "draft_accept": null, "per_prompt": [46.8, 40.1, 41.6, 33.6, 48.6], "prompt_n": 4940, "prompt_tok_s": 790.5}
+{"tag": "low3", "prompt_n": 12247, "prompt_tok_s": 960.5}
+fill_gbps=3.86 hits=590/671 avg_per_round=1.73 per_draft_pct=79.2% runtime_disabled=false 
+total = 3072.00M  used = 2176.69M  free = 895.31M  (encrypted)
+== tol153: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.15
+{"tag": "tol153", "decode_tok_s": 36.99, "tokens": 2000, "wall_tok_s": 33.96, "draft_accept": null, "per_prompt": [41.5, 34.0, 36.3, 33.8, 40.7], "prompt_n": 4940, "prompt_tok_s": 803.2}
+{"tag": "tol153", "prompt_n": 12239, "prompt_tok_s": 960.2}
+fill_gbps=5.15 hits=3568/6956 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 3072.00M  used = 2150.94M  free = 921.06M  (encrypted)
+== tol303: --memory-budget-gb 11.5 --prefill-chunk-max 4096 --expert-cache-bias off --expert-pick-tolerance 0.3
+{"tag": "tol303", "decode_tok_s": 39.47, "tokens": 2000, "wall_tok_s": 36.15, "draft_accept": null, "per_prompt": [42.2, 39.7, 36.4, 36.7, 43.2], "prompt_n": 4940, "prompt_tok_s": 785.6}
+{"tag": "tol303", "prompt_n": 12243, "prompt_tok_s": 951.2}
+fill_gbps=3.77 hits=740/813 avg_per_round=1.50 per_draft_pct=64.3% runtime_disabled=false 
+total = 3072.00M  used = 2230.38M  free = 841.62M  (encrypted)
+PHASE2_SPEED_DONE

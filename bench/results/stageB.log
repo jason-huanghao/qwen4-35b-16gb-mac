@@ -1,0 +1,55 @@
+== off_1
+fill_gbps=5.18 hits=4356/7944 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1298.00M  free = 750.00M  (encrypted)
+== st_1
+fill_gbps=3.63 hits=751/784 avg_per_round=1.73 per_draft_pct=59.4% runtime_disabled=false 
+total = 2048.00M  used = 1197.12M  free = 850.88M  (encrypted)
+== w6_1
+fill_gbps=5.95 hits=3241/7583 avg_per_round=1.50 per_draft_pct=69.2% runtime_disabled=false 
+total = 2048.00M  used = 1278.44M  free = 769.56M  (encrypted)
+== w8_1
+fill_gbps=3.55 hits=666/677 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1305.69M  free = 742.31M  (encrypted)
+== w12_1
+fill_gbps=3.76 hits=462/480 avg_per_round=1.31 per_draft_pct=81.0% runtime_disabled=false 
+total = 2048.00M  used = 1319.12M  free = 728.88M  (encrypted)
+== w16_1
+fill_gbps=4.10 hits=469/514 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 2048.00M  used = 1311.12M  free = 736.88M  (encrypted)
+== off_2
+fill_gbps=3.84 hits=589/669 avg_per_round=1.73 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 1295.12M  free = 752.88M  (encrypted)
+== st_2
+fill_gbps=5.19 hits=4347/7915 avg_per_round=1.50 per_draft_pct=54.5% runtime_disabled=false 
+total = 2048.00M  used = 1287.12M  free = 760.88M  (encrypted)
+== w6_2
+fill_gbps=5.90 hits=4347/7799 avg_per_round=1.73 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 1326.44M  free = 721.56M  (encrypted)
+== w8_2
+fill_gbps=4.46 hits=616/671 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 2048.00M  used = 1318.44M  free = 729.56M  (encrypted)
+== w12_2
+fill_gbps=4.50 hits=702/747 avg_per_round=1.73 per_draft_pct=82.6% runtime_disabled=false 
+total = 2048.00M  used = 1294.44M  free = 753.56M  (encrypted)
+== w16_2
+fill_gbps=4.71 hits=722/809 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 2048.00M  used = 1362.38M  free = 685.62M  (encrypted)
+== off_3
+fill_gbps=5.19 hits=4321/7709 avg_per_round=1.31 per_draft_pct=60.7% runtime_disabled=false 
+total = 2048.00M  used = 1330.38M  free = 717.62M  (encrypted)
+== st_3
+fill_gbps=3.35 hits=719/758 avg_per_round=1.73 per_draft_pct=82.6% runtime_disabled=false 
+total = 2048.00M  used = 1351.88M  free = 696.12M  (encrypted)
+== w6_3
+fill_gbps=3.25 hits=639/656 avg_per_round=1.50 per_draft_pct=69.2% runtime_disabled=false 
+total = 2048.00M  used = 1372.81M  free = 675.19M  (encrypted)
+== w8_3
+fill_gbps=6.12 hits=4230/7633 avg_per_round=1.14 per_draft_pct=69.6% runtime_disabled=false 
+total = 2048.00M  used = 1300.81M  free = 747.19M  (encrypted)
+== w12_3
+fill_gbps=3.38 hits=603/609 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1370.62M  free = 677.38M  (encrypted)
+== w16_3
+fill_gbps=6.30 hits=4181/6914 avg_per_round=1.31 per_draft_pct=85.0% runtime_disabled=false 
+total = 2048.00M  used = 1330.62M  free = 717.38M  (encrypted)
+STAGEB_DONE

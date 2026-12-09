@@ -1,0 +1,4 @@
+{"tag": "w6_2", "decode_tok_s": 45.29, "tokens": 1958, "wall_tok_s": 41.89, "draft_accept": null, "per_prompt": [51.0, 46.8, 41.9, 37.9, 50.8], "prompt_n": 4940, "prompt_tok_s": 770.4}
+{"tag": "w6_2", "prompt_n": 11915, "prompt_tok_s": 822.6}
+fill_gbps=5.90 hits=4347/7799 avg_per_round=1.73 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 1326.44M  free = 721.56M  (encrypted)

@@ -1,0 +1,4 @@
+{"tag": "st_1", "decode_tok_s": 42.3, "tokens": 1976, "wall_tok_s": 39.0, "draft_accept": null, "per_prompt": [49.0, 42.5, 42.8, 32.8, 47.9], "prompt_n": 4940, "prompt_tok_s": 728.4}
+{"tag": "st_1", "prompt_n": 12240, "prompt_tok_s": 785.8}
+fill_gbps=3.63 hits=751/784 avg_per_round=1.73 per_draft_pct=59.4% runtime_disabled=false 
+total = 2048.00M  used = 1197.12M  free = 850.88M  (encrypted)

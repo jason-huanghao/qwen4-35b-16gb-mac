@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "sushi",
+  "defaultModel": "beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw",
+  "defaultThinkingLevel": "low",
+  "compaction": { "enabled": true, "reserveTokens": 8192, "keepRecentTokens": 8000 }
+}

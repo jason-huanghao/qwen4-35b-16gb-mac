@@ -1,0 +1,10 @@
+{
+  "/Users/<you>/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw": {
+    "memory_budget_gb": 12,
+    "ctx_size": 32768,
+    "kv_quant": "8",
+    "mtp": true,
+    "expert_cache_bias": "low",
+    "prefill_chunk_max": "2048"
+  }
+}

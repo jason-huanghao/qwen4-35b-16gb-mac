@@ -1,0 +1,4 @@
+{"tag": "w12_1", "decode_tok_s": 45.05, "tokens": 2000, "wall_tok_s": 41.79, "draft_accept": null, "per_prompt": [48.5, 44.7, 41.8, 40.5, 51.5], "prompt_n": 4940, "prompt_tok_s": 790.6}
+{"tag": "w12_1", "prompt_n": 12242, "prompt_tok_s": 848.7}
+fill_gbps=3.76 hits=462/480 avg_per_round=1.31 per_draft_pct=81.0% runtime_disabled=false 
+total = 2048.00M  used = 1319.12M  free = 728.88M  (encrypted)

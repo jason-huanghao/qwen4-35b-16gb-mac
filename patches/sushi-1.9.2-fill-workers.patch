@@ -1,0 +1,28 @@
+diff --git a/src/expert_stream.zig b/src/expert_stream.zig
+index 1e3826f..74ac9b6 100644
+--- a/src/expert_stream.zig
++++ b/src/expert_stream.zig
+@@ -58,6 +58,14 @@ const PrefillTask = prefetch_mod.PrefillTask;
+ const AsyncTask = prefetch_mod.AsyncTask;
+ const ProbeReading = prefetch_mod.ProbeReading;
+ const FILL_WORKERS = prefetch_mod.FILL_WORKERS;
++
++/// Local experiment: SUSHI_FILL_WORKERS overrides the serving pool's reader count (1..64) when the caller kept the default.
++fn fillWorkersFor(requested: usize) usize {
++    if (requested != FILL_WORKERS) return requested;
++    const raw = std.c.getenv("SUSHI_FILL_WORKERS") orelse return requested;
++    const n = std.fmt.parseInt(usize, std.mem.span(raw), 10) catch return requested;
++    return std.math.clamp(n, 1, 64);
++}
+ const COALESCE_MAX = prefetch_mod.COALESCE_MAX;
+ const probe_widths = prefetch_mod.probe_widths;
+ const probe_ns = prefetch_mod.probe_ns;
+@@ -408,7 +416,7 @@ pub const Engine = struct {
+         for (fds, 0..) |*fd, i| fd.* = engine.store.fdAt(i);
+         engine.fds = fds;
+         engine.io_pool = try io_mod.FillPool.create(allocator, .{
+-            .workers = opts.io_workers,
++            .workers = fillWorkersFor(opts.io_workers),
+             .bounce_cap = opts.bounce_size,
+             .coalesce_max = COALESCE_MAX,
+         });

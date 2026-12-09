@@ -1,0 +1,4 @@
+{"tag": "off_1", "decode_tok_s": 42.29, "tokens": 1998, "wall_tok_s": 39.04, "draft_accept": null, "per_prompt": [49.7, 42.7, 39.0, 34.5, 49.9], "prompt_n": 4940, "prompt_tok_s": 726.9}
+{"tag": "off_1", "prompt_n": 12241, "prompt_tok_s": 787.3}
+fill_gbps=5.18 hits=4356/7944 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 2048.00M  used = 1298.00M  free = 750.00M  (encrypted)

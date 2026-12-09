@@ -1,0 +1,156 @@
+# A 35B model on a 16 GB Mac: Qwen4-35B-A3B 4bpw at ~45 tok/s
+
+Run **Qwen4-35B-A3B** (a 35B mixture-of-experts model, ~3B active per token) at its **4-bit** quality on a **16 GB Apple Silicon Mac**, as an everyday local model for chat and for coding agents such as [pi](https://github.com/earendil-works/pi).
+
+The 4bpw pack is meant for 32 GB+ Macs. Here it runs with [sushi](https://github.com/beamivalice/sushi) by keeping about 12 GiB in RAM and **streaming the remaining experts from the SSD**, with the model's own **MTP** head for speculative decoding and a small **expert-cache bias**. Everything below was measured on one Mac (Apple M6, 16 GB, SSD ~7.1 GB/s) with the scripts in `bench/`.
+
+| | Result |
+|---|---|
+| Decode | **~45 tok/s** (32k context), 31–37 tok/s inside a pi agent session |
+| Prompt reading (prefill) | ~780–840 tok/s; repeated agent prefixes come from sushi's SSD prefix cache |
+| RAM | 12 GiB budget; the other ~45 GiB of the pack stay on the SSD |
+| Fidelity | KLD 0.049 against exact 4bpw, better than the exact 3bpw pack (0.112) |
+| Starting point | 18.9 tok/s with SSD streaming alone: **2.4× faster** after this work |
+
+Upstream contribution from this work: **8 SSD readers for streamed experts in sushi** — PR_URL (details in [Upstream PR](#upstream-pr-more-ssd-readers-in-sushi)).
+
+## How it got from 18.9 to 45 tok/s
+
+| Step | Decode tok/s | What it does |
+|---|---:|---|
+| SSD streaming, 10 GiB, exact | 18.9 | experts that don't fit in RAM are read from the SSD when routed |
+| + MTP speculative decoding | 28.1 | the checkpoint's own draft head proposes tokens; output identical to exact |
+| + expert-cache bias `low` | 37.7 | the router slightly prefers experts already in RAM (KLD 0.049) |
+| + 12 GiB budget, prefill chunk 2048 | 43.4 | more experts cached; chunk size keeps 32k context fitting |
+| + 8 SSD readers instead of 4 | **44.9** | the SSD needs 8+ parallel reads at sushi's ~0.24 MB read size; prefill +7%, output byte-identical |
+
+What was tried and **not** adopted (details in `docs/`):
+
+| Idea | Measured | Why not |
+|---|---|---|
+| Bias `medium` | +13–16% decode | KLD 0.088, too lossy for an everyday model |
+| Prefill chunk 4096 | prefill +20%, decode −13% | kept as an option (`CHUNK=4096`) |
+| Expert pick-tolerance 0.15 / 0.3 | +2% / +5% | under the bar for a lossy change |
+| Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
+| [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
+| [Strata](https://github.com/niko1221/strata) engine, built and run | read-ahead +2–3%, one-read-per-expert file +4% | sushi is ahead on decode and prefill like-for-like |
+| [nanoattention](https://github.com/justrach/nanoattention) | — | needs the whole model resident (48 GB+ RAM); its prefix-cache and n-gram-draft ideas are already in sushi |
+
+The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only 15–20% of decode time; the rest is GPU work.
+
+## Quick start
+
+```bash
+# 1. engine and model (57 GiB download)
+brew install beamivalice/tap/sushi                  # 1.9.2 or newer
+sushi pull beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw
+
+# 2. let the GPU wire 12 GiB (resets at every reboot)
+sudo sysctl iogpu.wired_limit_mb=12288
+
+# 3. serve (quit browsers and other large apps first)
+git clone https://github.com/jason-huanghao/qwen4-35b-16gb-mac && cd qwen4-35b-16gb-mac
+./scripts/serve-qwen4-4bpw.sh                       # OpenAI-compatible API on 127.0.0.1:12345
+```
+
+Optional, the last +5% decode / +7% prefill: `./scripts/build-sushi-8readers.sh` builds sushi 1.9.2 from source with one 9-line patch (`patches/`) so the reader count can be set; the serve script then uses it with 8 readers. Until the upstream change lands, this is the only way to get it.
+
+The serve script tries a 12 GiB budget, then 11.5, then 11, because sushi refuses a load that doesn't fit the RAM free at that moment. Overrides: `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`.
+
+The flags it runs:
+
+```bash
+sushi serve --model ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw --port 12345 \
+  --memory-budget-gb 12 --ctx-size 32768 --kv-quant 8 --qwen-gdn 16 --mtp-head-kv-quant \
+  --mtp --expert-cache-bias low --prefill-chunk-max 2048
+```
+
+| Flag | Why |
+|---|---|
+| `--memory-budget-gb 12` | total RAM cap; experts that don't fit stay on the SSD |
+| `--mtp` | native MTP head: +49% decode, output identical to exact |
+| `--expert-cache-bias low` | prefer experts already in RAM: +34% on top of MTP, KLD 0.049 |
+| `--ctx-size 32768 --kv-quant 8` | 8-bit KV cache, enough context for agent work |
+| `--qwen-gdn 16 --mtp-head-kv-quant` | memory trims that leave more room for experts |
+| `--prefill-chunk-max 2048` | without it 32k context does not fit next to a 12 GiB expert budget |
+
+`config/sushi-model-settings.json` holds the same values for `~/.sushi/model-settings.json` (replace `<you>`), so the built-in web UI at `http://127.0.0.1:12345/chat` uses them too.
+
+## Use it from pi or any OpenAI-compatible agent
+
+Copy `config/models.json` and `config/settings.json` to `~/.pi/agent/`, then run `pi` in a project. Notes:
+- Sampling 0.6 / 0.95 / top-k 20: the server defaults to greedy, which is a poor fit for a thinking model.
+- Thinking level `low` by default (caps thinking at ~2k tokens); `/thinking medium` for harder tasks.
+- Compaction reserve 8192 so a 32k window isn't compacted at half full.
+- A pi smoke test (write `fib.py`, run it, report) finishes in about 9 s; on the second request 4439 of 4533 prompt tokens come from the prefix cache.
+
+Any other client: base URL `http://127.0.0.1:12345/v1`, model `beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw`, any API key, `reasoning_effort` `low`/`medium`/`xhigh`. One request at a time.
+
+## Measurements
+
+All speeds: 32k context, 12 GiB budget, medians of 3 interleaved rounds unless noted; run-to-run noise is about 10%.
+
+**SSD readers** (`bench/stageB.sh`, raw output in `bench/results/stageB-runs/`):
+
+| Readers | Decode tok/s | Prefill 4.9k tok/s | Prefill 12k tok/s |
+|---|---:|---:|---:|
+| 4 (official 1.9.2) | 43.4 | 727 | 788 |
+| 4 (same source, self-built) | 42.6 | 726 | 786 |
+| 6 | 44.7 | 770 | 827 |
+| **8** | **44.9** | 782 | 842 |
+| 12 | 44.8 | 786 | 845 |
+| 16 | 44.2 | 794 | 847 |
+
+In exact mode (`--no-mtp --expert-cache-bias off`) every reply was byte-identical across the official build, the self-build, 8 and 16 readers. The fill rate on a 4.9k prompt went from 5.2 to 6.3 GB/s.
+
+**Fidelity** (KL divergence against exact 4bpw, 4 prompts × 384 tokens, `bench/kld.sh`):
+
+| Setting | Mean KLD | Top-1 agreement |
+|---|---:|---:|
+| exact 4bpw | 0 | 100% |
+| bias low (deployed) | 0.049 | 93.7% |
+| bias medium | 0.088 | 91.1% |
+| exact 3bpw pack | 0.112 | 90.5% |
+
+**Task check** (temperature 0.6, `bench/quality.py`): 6/6 tool calls, 4/6 sandboxed code tasks; the math items mostly hit the token cap in every setting, so they don't separate settings.
+
+**SSD ceiling** (`bench/ssdbench.py`, uncached random reads): ~7.1 GB/s with 8–16 readers; at sushi's ~0.24 MB reads, 4 readers reach only 6.3 GB/s.
+
+## Upstream PR: more SSD readers in sushi
+
+The reader-count finding went upstream as a pull request to sushi `main` (PR_URL). Following sushi's contribution rules it uses no new flag or environment variable: the serving fill pool's default goes from 4 to 8 readers, the memory bill grows by the four extra 64 MiB bounce buffers (on this pack every read goes through them), a new unit test checks that the bill covers both pools, and the tests that pin cache-slot counts move by one slot.
+
+Measured with sushi's own `tests/bench.sh --rungs 4k,8k`, deployed flags, arms A B B A (A = `main` 931b63c, B = the PR), means of two runs:
+
+| Cell | main | PR | Change |
+|---|---:|---:|---:|
+| Prefill, code 4k / 8k | 677 / 640 | 715 / 695 | +5.6% / +8.7% |
+| Prefill, prose 4k / 8k | 747 / 764 | 806 / 810 | +7.8% / +6.0% |
+| Decode, code 4k / 8k | 47.6 / 53.3 | 49.6 / 53.7 | +4.1% / +0.8% |
+| Decode, prose 4k / 8k | 43.8 / 50.2 | 40.4 / 47.2 | within noise (main alone spans 43.8–56.6) |
+
+The bigger bill costs 4 cache slots per layer (98 instead of 102), which takes back most of the decode gain the unbilled 1.9.2 patch showed; the prefill gain stays. Exact greedy replies (no MTP, exact routing) are byte-identical between the two builds. Raw reports: `bench/results/upstream-pr/`.
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `scripts/serve-qwen4-4bpw.sh` | serve with budget fallback 12 → 11.5 → 11 GiB |
+| `scripts/build-sushi-8readers.sh`, `patches/` | build sushi 1.9.2 with a settable SSD reader count |
+| `config/` | pi `models.json` / `settings.json`, sushi `model-settings.json` |
+| `bench/` | speed, prefill, KLD, quality and SSD scripts; `withserver.sh` boots a server around a client command |
+| `bench/results/` | logs and JSON behind every number here |
+| `docs/` | round 2 (flags, Splash) and round 3 (Strata, nanoattention, SSD readers) write-ups |
+
+## Caveats
+
+- One machine. Expect different numbers on other chips, SSDs and RAM sizes; the reader-count gain should be largest on slower SSDs with small expert caches.
+- Free RAM matters: close large apps before serving. Don't use `--skip-mem-preflight`.
+- After a reboot, re-run the `sysctl` line or use `BUDGET=10 CTX=16384` (about 11% slower).
+- The quality suite is one sample per task (20 tasks); small differences are noise.
+
+## Credits
+
+[sushi](https://github.com/beamivalice/sushi) (MIT/Apache-2.0) does the heavy lifting; this repo adds settings, measurements and a small patch. Model: Qwen4-35B-A3B, pack `beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw`. Also tested: Splash, Strata, nanoattention. Built with help from an AI coding agent (Claude Code); all numbers come from runs on the machine above.
+
+License: MIT (scripts and docs in this repo). The patch in `patches/` modifies sushi and is under sushi's license.

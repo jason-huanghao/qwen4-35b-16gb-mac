@@ -1,0 +1,31 @@
+== gb120_1: --memory-budget-gb 12
+{"tag": "gb120_1", "decode_tok_s": 43.83, "tokens": 2000, "wall_tok_s": 40.05, "draft_accept": null, "per_prompt": [47.2, 44.7, 43.3, 37.9, 47.5], "prompt_n": 4940, "prompt_tok_s": 715.3}
+{"tag": "gb120_1", "prompt_n": 12240, "prompt_tok_s": 780.4}
+fill_gbps=3.82 hits=834/905 avg_per_round=1.31 per_draft_pct=63.0% runtime_disabled=false 
+total = 3072.00M  used = 2387.81M  free = 684.19M  (encrypted)
+== gb115_1: --memory-budget-gb 11.5
+{"tag": "gb115_1", "decode_tok_s": 41.72, "tokens": 1916, "wall_tok_s": 37.77, "draft_accept": null, "per_prompt": [46.3, 40.9, 38.5, 36.8, 46.9], "prompt_n": 4940, "prompt_tok_s": 703.2}
+{"tag": "gb115_1", "prompt_n": 12240, "prompt_tok_s": 767.3}
+fill_gbps=3.48 hits=632/648 avg_per_round=2.00 per_draft_pct=76.9% runtime_disabled=false 
+total = 3072.00M  used = 2428.31M  free = 643.69M  (encrypted)
+== gb110_1: --memory-budget-gb 11
+{"tag": "gb110_1", "decode_tok_s": 35.28, "tokens": 2000, "wall_tok_s": 32.4, "draft_accept": null, "per_prompt": [44.1, 37.5, 28.7, 29.0, 43.2], "prompt_n": 4940, "prompt_tok_s": 661.9}
+{"tag": "gb110_1", "prompt_n": 12241, "prompt_tok_s": 712.5}
+fill_gbps=3.26 hits=729/754 avg_per_round=1.31 per_draft_pct=48.6% runtime_disabled=false 
+total = 3072.00M  used = 2220.31M  free = 851.69M  (encrypted)
+== gb120_2: --memory-budget-gb 12
+{"tag": "gb120_2", "decode_tok_s": 42.9, "tokens": 1993, "wall_tok_s": 39.33, "draft_accept": null, "per_prompt": [48.4, 44.8, 38.7, 38.3, 46.2], "prompt_n": 4940, "prompt_tok_s": 719.5}
+{"tag": "gb120_2", "prompt_n": 12245, "prompt_tok_s": 783.6}
+fill_gbps=5.25 hits=4182/8234 avg_per_round=1.73 per_draft_pct=79.2% runtime_disabled=false 
+total = 4096.00M  used = 2631.44M  free = 1464.56M  (encrypted)
+== gb115_2: --memory-budget-gb 11.5
+{"tag": "gb115_2", "decode_tok_s": 42.1, "tokens": 1967, "wall_tok_s": 38.43, "draft_accept": null, "per_prompt": [46.6, 42.1, 37.9, 37.2, 48.6], "prompt_n": 4940, "prompt_tok_s": 704.9}
+{"tag": "gb115_2", "prompt_n": 12243, "prompt_tok_s": 766.4}
+fill_gbps=5.24 hits=4019/7707 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 4096.00M  used = 2543.44M  free = 1552.56M  (encrypted)
+== gb110_2: --memory-budget-gb 11
+{"tag": "gb110_2", "decode_tok_s": 40.61, "tokens": 1973, "wall_tok_s": 36.87, "draft_accept": null, "per_prompt": [47.5, 38.5, 38.2, 34.6, 46.9], "prompt_n": 4940, "prompt_tok_s": 664.1}
+{"tag": "gb110_2", "prompt_n": 12244, "prompt_tok_s": 721.0}
+fill_gbps=5.19 hits=3671/7900 avg_per_round=1.31 per_draft_pct=60.7% runtime_disabled=false 
+total = 4096.00M  used = 2415.44M  free = 1680.56M  (encrypted)
+FALLBACK_DONE

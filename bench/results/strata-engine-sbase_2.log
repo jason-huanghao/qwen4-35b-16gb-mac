@@ -1,0 +1,66 @@
+[strata] 2026-12-08 23:39:02 engine started: <repo>/third_party/strata/build-q4lite/strata --serve --pack <repo>/third_party/strata-model/pack --native <repo>/third_party/strata-model/trunk40.gguf --native-dense-gguf <repo>/third_party/strata-model/trunk40.gguf --ple-gguf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf --expert-profile <repo>/third_party/strata-model/profile.bin --expert-cache 64 --prefill auto --spec 2 --suffix-draft 0 --max-context 32768 --mmap-experts --draft-costs ~/.config/strata/draft-costs/qwen4-35b-a3b-strata-26b3e15f2dd4.costs --draft-costs-key engine file 5524776 bytes
+strata generate: memory guard: limit 16.0 GiB (source: meminfo), current 5.3 GiB, reclaimable cache credited 0.0 GiB; available 10.7 GiB (MemAvailable 10.7 GiB), floor 2560 MiB
+strata generate: PCIe probe failed -> pcie_frac default 0.55
+strata generate: CPU expert kernels: the Strata quant layer (NEON)
+strata generate: native pack: <repo>/third_party/strata-model/pack experts (largest blob 2.30 MB), token embedding Q5_K in mapped host memory (333 MiB, 0.1 s)
+strata generate: 772 MiB of weights loaded from <repo>/third_party/strata-model/pack in 0.2 s (252 canonical tensors skipped: served natively)
+strata generate: 250 native projection matrices, 1423.75 MiB of weights, in 0.4 s
+strata generate: PLE direct read probe: 148121 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: profile <repo>/third_party/strata-model/profile.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: PLE on, table 160003584 rows of ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf
+strata generate: experimental native Q8_0 head, 540344320 bytes, in 0.2 s
+strata generate: GPU 0: Apple M6, compute capability 0.0
+strata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)
+strata generate: CPU pool tasks/phase: 36 (automatic), participating threads: 12
+strata generate: CPU pool: 11 workers by default (12 physical cores, 12 logical processors; bounded by every physical core but the host's)
+strata generate: 11 pool workers on logical processors 1,2,3,4,5,6,7,8,9,10,11, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-11 (11 workers, the OS did not say which logical processors share a core; host on 0)
+strata aux cpus: not available on this system
+strata generate: expert cache 75 slots, 0.14 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)
+strata generate: pre-filled 75 of 75 slots from the profile in 0.0 s (8923 MB/s); slot 0 verified
+strata generate: routing-aware prefetch on (the next layer's router, file tier)
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 11 expert-pool workers + the host thread
+strata generate: expert pool: static row slices on
+strata generate: L3 prefetch off (needs the RAM copy, AVX2, one GPU and BF16 routers)
+strata generate: session is up (engine 0.1.75.1-metal)
+strata generate: token graph hit path: 75 resident experts, decided on the device
+prefill: the CPU share is ON by default for prompt chunks up to 3072 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.
+strata serve: the prompt path allocates its own buffers (too few cache slots to borrow)
+mtl: GPU keep-alive every 250 ms for 120 s after the last command buffer (#6078; STRATA_METAL_KEEPALIVE_MS=0 turns it off)
+strata metal: HC read in Q8_0 (STRATA_HC_Q8=0: BF16): 0 matrices, 0 MB, made in 0 ms
+strata metal stream: 901 dense tensors read into memory (2.91 GB, 0.3 s; 0 left out)
+strata metal: decode window on Apple M6: <repo>/third_party/strata-model/trunk40.gguf streamed from the SSD (experts) (23.1 GB), 32896 cells, PLE on, ready in 369 ms
+strata serve: conversation cache off: not enough free RAM to park conversations (--conversation-cache-mib N asks for one anyway)
+strata serve: adaptive overlap: off (STRATA_ADAPT_OVERLAP=1 turns it on)
+strata serve: 5088 MiB of VRAM free with everything loaded
+strata metal stream: 2.29 GB of the host code's device weight copies given back (unused by the Metal window)
+strata metal stream: 3.41 GB allocated before the arena (the process holds 7.89 GB, 6.50 GB resident); RAM 17.2 GB (2.8 GB available, 7.0 GB kept for macOS), GPU working set 12.9 GB
+strata metal stream: planned resident footprint 14.9 GB = arena 6.5 + 7.9 held before it + 0.5 reserved for the n-gram table; cap 10.2 GB = the lesser of the GPU working set 12.9 GB and the RAM 17.2 GB less 7.0 GB left to macOS and its file cache - STRATA_METAL_ARENA_GB is above the cap: kept as set (your choice), but a Mac that runs short of memory can freeze (watchdog panics seen at 90+ GB resident of 128)
+strata metal stream: expert arena 6.50 GB, 3278 slots in 2 size classes, 3278 experts read from the profile's top (0 ranked) in 1.8 s (3.66 GB/s); 6 I/O threads, read-ahead top 0; 1 buffers
+strata metal stream: 0.94 GB of the arena (495 slots) hold a prompt's buffers while it runs
+strata metal: prompts on the matrix units in chunks of 1024 (experts v3, QSA flash, matmul2d layout K4; 0.94 GB of buffers, in the expert arena while a prompt runs)
+strata metal stream: resident footprint after the fill: the process holds 12.1 GB (9.1 GB resident), planned 14.9 GB, cap 10.2 GB - OVER THE CAP
+strata serve: window warm-up: ms per width 1:2038 2:135, total 2173 ms
+strata serve: draft costs: this machine's table is being built from real requests (~/.config/strata/draft-costs/qwen4-35b-a3b-strata-26b3e15f2dd4.costs; 35 requests so far): live costs decide until every window size has 16 own rounds or 100 requests have run
+strata serve: 0 MiB of the card's memory are free at the start of this request. The model and its cache use most of the card on purpose, and the display and other programs use some. Below 512 MiB the driver can move GPU memory to system RAM, and decode can then fall to a few tokens a second. If decode speed is normal, nothing needs to be done. If it drops: add --vram-reserve-mib 1216 to the config's args, or lower --max-context.
+strata serve: prompt 44 tokens = 0 reused + 44 read in 2363 ms (18.6 tok/s), 400 generated in 16744 ms (23.9 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 41 tokens = 0 reused + 41 read in 2108 ms (19.4 tok/s), 400 generated in 21402 ms (18.7 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 41 tokens = 0 reused + 41 read in 2085 ms (19.7 tok/s), 400 generated in 17446 ms (22.9 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 40 tokens = 0 reused + 40 read in 2089 ms (19.2 tok/s), 400 generated in 17166 ms (23.3 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 39 tokens = 0 reused + 39 read in 2026 ms (19.3 tok/s), 400 generated in 20657 ms (19.4 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 4940 tokens = 0 reused + 4940 read in 10728 ms (460.5 tok/s), 12 generated in 819 ms (14.7 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)
+strata serve: prompt 12243 tokens = 0 reused + 12243 read in 25935 ms (472.1 tok/s), 30 generated in 1728 ms (17.4 tok/s), drafts accepted 0 of 0, 1 checkpoints
+strata serve: expert tiers: GPU 0 hits this request; since the start RAM 0 blobs, files 0 blobs 145.9 MB read (the GGUF in place)

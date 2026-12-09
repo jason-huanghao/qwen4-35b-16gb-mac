@@ -1,0 +1,31 @@
+== exnomtp_1: --no-mtp --expert-cache-bias off --prefill-chunk-max 2048
+{"tag": "exnomtp_1", "decode_tok_s": 25.3, "tokens": 1919, "wall_tok_s": 24.03, "draft_accept": null, "per_prompt": [27.1, 22.9, 27.8, 26.3, 23.4], "prompt_n": 4940, "prompt_tok_s": 733.4}
+{"tag": "exnomtp_1", "prompt_n": 12244, "prompt_tok_s": 831.9}
+fill_gbps=2.94 hits=295/320 
+total = 3072.00M  used = 1996.62M  free = 1075.38M  (encrypted)
+== ex4k_1: --no-mtp --expert-cache-bias off --prefill-chunk-max 4096 --memory-budget-gb 11.5
+{"tag": "ex4k_1", "decode_tok_s": 24.74, "tokens": 1919, "wall_tok_s": 23.02, "draft_accept": null, "per_prompt": [26.4, 22.1, 26.9, 25.4, 23.7], "prompt_n": 4940, "prompt_tok_s": 852.9}
+{"tag": "ex4k_1", "prompt_n": 12245, "prompt_tok_s": 1021.7}
+fill_gbps=3.31 hits=303/320 
+total = 3072.00M  used = 2124.12M  free = 947.88M  (encrypted)
+== depref_1: --mtp --mtp-head-kv-quant --expert-cache-bias low --prefill-chunk-max 2048
+{"tag": "depref_1", "decode_tok_s": 41.87, "tokens": 1922, "wall_tok_s": 38.3, "draft_accept": null, "per_prompt": [47.2, 40.0, 38.4, 35.7, 50.0], "prompt_n": 4940, "prompt_tok_s": 723.2}
+{"tag": "depref_1", "prompt_n": 12243, "prompt_tok_s": 778.3}
+fill_gbps=3.60 hits=716/755 avg_per_round=1.50 per_draft_pct=72.0% runtime_disabled=false 
+total = 3072.00M  used = 2034.00M  free = 1038.00M  (encrypted)
+== exnomtp_2: --no-mtp --expert-cache-bias off --prefill-chunk-max 2048
+{"tag": "exnomtp_2", "decode_tok_s": 25.7, "tokens": 1919, "wall_tok_s": 24.38, "draft_accept": null, "per_prompt": [27.6, 23.2, 27.5, 26.2, 24.7], "prompt_n": 4940, "prompt_tok_s": 769.5}
+{"tag": "exnomtp_2", "prompt_n": 12244, "prompt_tok_s": 842.6}
+fill_gbps=3.21 hits=284/320 
+total = 3072.00M  used = 2091.69M  free = 980.31M  (encrypted)
+== ex4k_2: --no-mtp --expert-cache-bias off --prefill-chunk-max 4096 --memory-budget-gb 11.5
+{"tag": "ex4k_2", "decode_tok_s": 24.89, "tokens": 1919, "wall_tok_s": 23.58, "draft_accept": null, "per_prompt": [26.7, 22.2, 27.0, 25.5, 23.9], "prompt_n": 4940, "prompt_tok_s": 850.2}
+{"tag": "ex4k_2", "prompt_n": 12241, "prompt_tok_s": 1005.6}
+fill_gbps=3.09 hits=308/320 
+total = 3072.00M  used = 1872.00M  free = 1200.00M  (encrypted)
+== depref_2: --mtp --mtp-head-kv-quant --expert-cache-bias low --prefill-chunk-max 2048
+{"tag": "depref_2", "decode_tok_s": 40.87, "tokens": 1990, "wall_tok_s": 37.65, "draft_accept": null, "per_prompt": [47.5, 35.6, 37.4, 37.8, 49.9], "prompt_n": 4940, "prompt_tok_s": 722.9}
+{"tag": "depref_2", "prompt_n": 12244, "prompt_tok_s": 766.6}
+fill_gbps=3.11 hits=679/689 avg_per_round=1.73 per_draft_pct=76.0% runtime_disabled=false 
+total = 3072.00M  used = 2088.94M  free = 983.06M  (encrypted)
+LIKEFORLIKE_DONE

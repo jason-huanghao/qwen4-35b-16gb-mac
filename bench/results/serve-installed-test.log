@@ -1,0 +1,209 @@
+[mem] MLX buffer-pool cap 2048 MB (was 15564 MB)
+[mem] MLX command buffers: 40 ops / 40 MB (default, applegpu_g18g); prefill bill +0 MB in flight
+[mem] GPU floor 302 MB (system GPU in use 302 MB, MLX active 0 MB + cache 0 MB)
+[mem] ceiling 11473 MB from iogpu.wired_limit_mb=12288 (working set 12288 MB, margin 0 MB, GPU floor 302 MB, unplanned 814 MB)
+Logging to ~/.sushi/logs/sushi-12345.log (rotates at 32 MB)
+[update] daily check on (default)
+[discovery] skip Qwen4-35B-A3B-Dflash2: DFlash drafter sidecar, not a standalone model
+Discovered 2 model(s) under ~/.sushi/models:
+  - beamster/Qwen4-35B-A3B-Sushi-STQ-3bpw (14.9 GB)
+  - beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw (18.7 GB)
+sushi 1.9.2 (MLX 0.32.3)
+[args] model: ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw
+[args] serve: 127.0.0.1:12345, ctx-size=32768, vision=default, prevent-sleep=true
+[args] kv-quant: affine 8-bit (group=64)
+Metal GPU: true
+[expert-exl3] engaged K=4 codebook=pair1 window=16
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default
+Model: qwen4_moe (40 layers, 2048-dim, head_dim=256, 16h/2kv, 8-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 33ms
+  loaded 248044 vocab entries in 6ms
+  loaded 247587 merges in 14ms
+Tokenizer loaded: 248044 vocab, 247587 merges, 33 special tokens
+[registry] max_resident_models=3, max_resident_mem=9.6 GB
+[limits] open files: soft 1048576, unchanged (hard unlimited)
+[expert-stream] MTP head resident (--mtp); routed experts stream
+[expert-stream] memory budget 12 GiB (--memory-budget-gb)
+[expert-stream] memory budget 12 GiB -> weights/cache 10.69 GB (trunk 2.66 GB, mtp 0.46 GB, vision 0.00 GB, workspace 0.41 GB, selected 0.01 GB, bounce 0.54 GB, mlx pool 0.00 GB, expert cache 6.61 GB = 104 slots/layer) + serving/KV/arena 2.17 GB = 12.86 GB total
+[vision] off under expert streaming; pass --vision to load the tower (+0.60 GB, -10 slots/layer)
+[spec] Qwen3.8-Flash-Next decodes with MTP (DFlash2: --drafter <path>)
+[preflight] weights 3.0 GB, expert cache 6.2 GB, warmup and context 0.7 GB: needs 9.9 GB (bound by free RAM, 10.3 GB; the GPU memory limit allows 11.2 GB)
+Prometheus metrics: ENABLED — GET http://127.0.0.1:12345/metrics and /metrics.json
+
+Server listening on http://127.0.0.1:12345
+  beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw is loading: the page, /health, /v1/models, /props, /v1/settings and the metrics answer now; generation waits for the model
+Loading model-trunk.safetensors...
+Loading mtp-0.safetensors...
+Loading trunk-stq.safetensors...
+Loaded 1936 weights from 54 file(s)
+[pipelines] made 826 pipelines from the manifest a782757836fc7e36-a564a752f3b0770e (binary archive) on 8 threads in 442 ms; an arch may skip its warm forwards (key 19 ms)
+[qwen4] forwards: on Sushi Cooler, the engine of our own
+Precomputing MoE layer weights...
+[trunk-stq] 260 trellis projections (80 stacked), lm_head trellis; spec1 window 15
+Batch eval all weights: 0ms
+[qwen4] ngram table (bf16 safetensors): 160003584 rows x 128 across 128 shards (38.1 GB)
+[expert-stream] slots per layer: uniform (104)
+[expert-stream] cache 6.607 GB, 104 slots/layer, workspace 0.407 GB, bounce 0.537 GB, fallback_imports=0
+Precomputing MoE layer weights...
+[qwen4] MTP head loaded (1 hyper-connected QSA+MoE layer; drafts armed by --mtp)
+[qwen4] n-gram table 160003584 rows x 128 (16-bit, sharded pread), PLE at layer 1, QSA budget 2048/4
+[qwen4] ngram table warm: skipped, 38.1 GB exceeds the 8.0 GB residency cap; prefill reads requested rows
+[load] chat template: tokens printed only outside an assistant turn (never sampled, text in a reply): <|im_start|>
+[suppress] 16 ids masked from sampling: 16 of 27 flagged specials (template + eos exempt), 0 the template frames with or a media path places; 243 padding rows past id 248077 of 248320
+[kv-cache] kv8 (--kv-quant); ctx 32768 (--ctx-size)
+[mtp] on (--mtp)
+[cooler] one forward carries one row: this Flash-Next pack has no joined decode rows
+[chat] preserve_thinking on (default)
+[exl3] n96 funnel engaged arm=nax codebook=spec1 dtype=int8 window=15
+[qwen4] MTP draft rerank: coarse lm_head 3-bit (212 MB, 209 ms) + exact top-32 rescoring
+[expert-stream] cache warm: preloading 5.273 GB (80% of cache slots, lowest expert IDs)
+[expert-stream] cache warm complete: slots=83/104 per layer, layers=40, bytes=5272903680, elapsed_ms=1088
+[ledger] budget 11473 MB (the planning ceiling less what MLX and the other models hold); the load holds 9678 MB so far
+[qsa-select] engaged (split G=16 S=1 nb=24576 k=512 tg=512)
+[qsa-select] engaged (S=1 nb=513 k=512 tg=1024)
+[qsa-select] engaged (S=16 nb=513 k=512 tg=1024)
+[qwen4-plan] loaded cached envelope (140197 KB scratch, 9478 KB host ring, 2 wide widths) in 35 ms; skipped dry probes
+[prefill] chunk 2048 fixed at load (min 512, max 2048)
+[warm] qwen4 trunk warmup skipped: the manifest holds all trunk pipelines
+Warmup complete (0 ms).
+[spec-warmup] skipped: the manifest holds all verify, group and head pipelines
+[warm] the chunk is the 2048 rows the load fixed on its ledger
+[warm] served requests skipped: the manifest holds a complete served warm of 2048-row chunks to 2348 tokens with the MTP head, and made every pipeline it makes
+[ledger] model bill 10675 MB: weights 2988 MB, slots 6689 MB, static 179 MB, pipelines 6 MB, arena 461 MB, host 94 MB, margin 256 MB (conservative <=32 GiB RAM); budget 11473 MB (floor 11401 MB, cedable 72 MB); context 32768 tokens (flag) at 13464 B a token beside 82 MB fixed and 94 MB of restore points a request, chunk 2048; Metal holds 10325 MB for the process, its footprint is 8964 MB
+[mtp] depth range 1..6 (default)
+Allocating 18.3 GB SSD for the prefix cache (32 entries x 32768 tokens x 16.3 KB + 2 GB; bound: the formula) at ~/.sushi/kv-cache
+  [disk-cache] scanned 1 persisted entries (181.7 MB) at ~/.sushi/kv-cache/ca8c16e1210e3778
+[disk-cache] background writer armed (permit 128 MB, 2048 MB pieces, whole entries per commit)
+[load] catalog 3 ms, headers 0 ms, read 436 ms (2.9 GB, 6.6 GB/s), build 590 ms, plan 39 ms, pipelines 0 ms (compiled 0), warm forwards 26 ms, wired 0 ms, expert cache 1088 ms, other 314 ms, total 2498 ms
+Model ready (loaded on inference thread).
+Prefix cache: SSD ONLY (RAM retention off)
+[concurrency] qwen4_moe: max_concurrent 1 (the default)
+Concurrency: max_concurrent=1 (the default), batched decode off; concurrent requests interleave serially (arch: qwen4_moe)
+Context size: 32768 tokens (--ctx-size)
+Request timeout: 300s
+Model context length: 1048576 tokens
+default max_tokens for omitted requests: 32768 (engine default)
+MTP: forced ON for MoE targets (--mtp; default for new requests)
+MTP head KV: following --kv-quant (--mtp-head-kv-quant)
+GDN state: bf16 between tokens (--qwen-gdn 16; f32 is the default; the decay gate is f32 either way)
+  GET  /, /chat (chat page)
+  GET  /health
+  GET  /props
+  GET  /v1/models
+  POST /v1/chat/completions
+  POST /v1/completions
+  POST /v1/messages (Anthropic)
+  POST /v1/messages/count_tokens (Anthropic)
+  POST /v1/responses (OpenAI Responses)
+  POST /v1/responses/compact
+  GET  /v1/responses/{id}
+  DEL  /v1/responses/{id}
+  POST /v1beta/models/{model}:generateContent | :streamGenerateContent | :countTokens (Gemini)
+  POST /tokenize
+  POST /detokenize
+
+chat in your browser: http://127.0.0.1:12345/chat
+
+RSS: 7.2G  Mem: 88%  CPU: 5%  GPU: 0%
+serve-qwen4: loaded with a 12 GiB budget on port 12345
+POST /v1/chat/completions (2 msgs, max_tokens=8192, temp=0.60, top_p=0.95, top_k=20, stream=true, thinking=true, sys=14481b, user=93b, tools=2841b, tool_msgs=0) req=1
+  > "Create a file hello.txt containing the word ready, then read it back and tell me..."
+  prompt=4368 tokens, max_gen=8192, ctx=32768 req=1
+  mtp=enabled (streaming, depth=6) req=1
+[admission] needed=465 MB committed=10675 MB budget=11473 MB verdict=admit req=1
+  [disk-cache] restored 4096/4368 tokens from SSD in 79ms (ssm@4096), matched 4345, lost 249: no-point
+  [qwen4] MTP head restored (4096 tokens from base 0)
+[prefix] reused 4096 of 4368 prompt tokens from SSD, prefilling 272; lookup and restore 86 ms req=1
+  [disk-cache] prefill write-through declined: 272 new tokens is under one chunk (1024) — the end-of-request commit persists this turn
+[dtype-trace] qwen4: residual in = bfloat16, first weight = uint16
+[gdn] packed prework engaged: Hk=16 Hv=32 S=241 B=1
+[gdn] fused norm-gate engaged: Hv=32 S=241 gate=sigmoid
+[moe] fused router kernel engaged: mode=softmax E=256 K=8 tg=256
+[mlp] fused SwiGLU kernel engaged: n=123392 tg=256
+[exl3-prefill] GPU window metadata engaged experts=256 win=32
+[exl3-prefill] sorted finish/reduce engaged dtype=bfloat16
+[qsa] fused pooled-key upkeep engaged (blocks=60 ratio=4 D=128 rope=64)
+[qsa] sparse attention engaged: kv=4337 blocks=1084 top-512 (budget 2048, ratio 4)
+[qsa] fused indexer Q norm+RoPE engaged: nh=4 S=241 hd=128 rd=64
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=2 S=241 rd=64
+[qsa-gather] engaged: sushi_qsa_nax_precise S=241 kv=4337 blocks=512 bk=32 tgmem=2048
+[dtype-trace] qwen4: residual out = bfloat16
+[expert-stream] forward=1 rows=241 wall_ms=1921.8 route_ms=368.4 fill_ms=1306.3 compute_ms=4.3 other_ms=242.8 fill_gb=7.876 fill_gbps=6.03 fill_bytes_per_row=32680509 hits=2273/7232 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=13.285 reshuffled_gb=0.000 reads=12780 reads_direct=0 issued_gb=13.357 pread_s=7.34 fill_s=2.39
+[expert-stream] route forward=1 rows=241 probe=true linear n=30 build_ms=0.16 xwait_ms=229.16 idswait_ms=0.01 read_ms=0.03 full n=10 build_ms=0.00 xwait_ms=139.01 idswait_ms=0.00 read_ms=0.01
+[int8-nax] zero-copy 8-bit (gs=64) affine NAX prefill engaged (M=964, K=2048, N=2048)
+[mtp-qmv] row-identical affine8 projections engaged
+[qsa-attn] engaged (S=31 kv=4368 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=992)
+[qwen4] fused hyper-connection read engaged: hc=4 hidden=2048 lowrank=256 8-bit g64
+[expert-stream] forward=2 rows=31 wall_ms=608.6 route_ms=143.4 fill_ms=446.7 compute_ms=5.0 other_ms=13.4 fill_gb=1.885 fill_gbps=4.22 fill_bytes_per_row=60813609 hits=1620/2807 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=15.263 reshuffled_gb=0.000 reads=21627 reads_direct=0 issued_gb=15.388 pread_s=9.00 fill_s=2.83
+[expert-stream] route forward=2 rows=31 probe=true linear n=30 build_ms=0.00 xwait_ms=95.31 idswait_ms=0.01 read_ms=0.01 full n=10 build_ms=0.00 xwait_ms=48.05 idswait_ms=0.00 read_ms=0.00
+[mtp] cost profile qwen4-stq-nax engaged (qwen4_moe, rerank=on)
+[qsa-attn] engaged (S=1 kv=4368 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=32)
+[qwen] shared expert rides the routed launches engaged
+[mtp] draft rerank engaged (3-bit coarse -> top-32 -> trunk re-score)
+[gdn] verify nocap fold engaged: S=2 Hk=16 Hv=32
+[expert-bias] engaged: low (bias=0.20, lossy: an expert the cache lacks scores that much lower at decode widths)
+[exl3] n64 funnel engaged arm=pair codebook=pair1 dtype=bfloat16 window=16
+[exl3] n64 funnel engaged arm=fused_mid_down codebook=pair1 dtype=float32 window=16
+[expert-spec] kept 0 of 1 speculated layers
+[qsa-select] engaged (S=2 nb=1092 k=512 tg=1024)
+[qsa-attn] engaged (S=2 kv=4370 quant=8/gs64 gqa=8 bk=16 nsplit=16 tgs=64)
+[expert-stream] forward=3 rows=2 wall_ms=69.4 route_ms=49.0 fill_ms=16.2 compute_ms=0.1 other_ms=4.1 fill_gb=0.051 fill_gbps=3.13 fill_bytes_per_row=25411584 hits=446/478 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=15.317 reshuffled_gb=0.000 reads=21915 reads_direct=0 issued_gb=15.443 pread_s=9.05 fill_s=2.85
+[expert-stream] route forward=3 rows=2 probe=true linear n=30 build_ms=0.01 xwait_ms=22.73 idswait_ms=12.46 read_ms=0.02 full n=10 build_ms=0.00 xwait_ms=9.35 idswait_ms=4.44 read_ms=0.01
+[mtp] prompt-lookup drafts engaged: k=7 suffix=10
+  [engine] GPU busy 1239 ms, idle between passes 2486 ms (33% busy) since the last request's line req=1
+  [spec-stats] mode=mtp attempts=15 accepts=22 avg_per_round=1.47 per_draft_pct=68.8% depth=6 drafted=32 ext_rounds=1 partial_rounds=7 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=12.18 round_ms=73.32 two_ms_tok=23.21 one_ms_tok=19.73 verdict_round=0 trials=0 width_trials=0 table=4-8k: table_drops=t0/c0/b0/i0 serial_drops=t0/c0/b0 lookup=1/7/0 stalls=0/0 req=1
+  [spec-stats] lookup_table=4-8k: req=1
+  [qsa-arms] qsa=verify_gather calls=180 mask=0 decode=0 verify=160 prefill=20
+[stop] reason=eos token=248046 "<|im_end|>" after=248059 "</tool_call>" completion=38 path=spec req=1
+[prefix] no decode-end restore point: edges
+[ledger] request end: 4406 tokens; it reserved 465 MB and the model parks 0 MB; 10675 MB committed at its end of the 11473 MB budget; Metal holds 10507 MB for the process, its footprint is 10862 MB req=1
+  [disk-cache] chunk share: e2 inherits 4 chunks (42.5 MB) from e1 by hard link
+  [disk-cache] chunk share: e2 inherits qsa history from e1 by hard link
+  <- 4368+38 tokens streamed [prefill: 105.1 tok/s (4096 cached / 4368 total), decode: 34.9 tok/s] [tool_calls] req=1
+  [disk-cache] persisted 4406/4406 tokens (+1 chunks, 1 ssm-cp, 8.1 MB, 8ms, 0ms waiting on the writer); on SSD=221.3 MB (2 entries)
+  [disk-cache] e2 complete on disk: 4406 tokens, 5 chunks, 1 ssm-cp
+[disk-cache] usage 0.18 / 18.3 GB, 2 entries
+POST /v1/chat/completions (4 msgs, max_tokens=8192, temp=0.60, top_p=0.95, top_k=20, stream=true, thinking=true, sys=14481b, user=93b, tools=2841b, tool_msgs=1) req=2
+  > "Successfully wrote to hello.txt"
+  prompt=4423 tokens, max_gen=8192, ctx=32768 req=2
+  mtp=enabled (streaming, depth=6) req=2
+[admission] needed=466 MB committed=10675 MB budget=11473 MB verdict=admit req=2
+  [disk-cache] restored 4337/4423 tokens from a held restore point (RAM) in 65ms (ssm@4337), matched 4406, lost 69: no-point
+  [qwen4] MTP head restored (4337 tokens from base 0)
+[prefix] reused 4337 of 4423 prompt tokens from a held restore point (RAM), prefilling 86; lookup and restore 71 ms req=2
+  [engine] GPU busy 649 ms, idle between passes 785 ms (45% busy) since the last request's line req=2
+  [spec-stats] mode=mtp attempts=5 accepts=9 avg_per_round=1.80 per_draft_pct=52.9% depth=6 drafted=17 ext_rounds=2 partial_rounds=7 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=10.90 round_ms=70.02 two_ms_tok=19.80 one_ms_tok=0.00 verdict_round=0 trials=0 width_trials=0 table=4-8k: table_drops=t0/c0/b0/i0 serial_drops=t0/c0/b0 lookup=3/21/8 stalls=0/0 req=2
+  [spec-stats] lookup_table=4-8k:k7:82.5/3 req=2
+  [qsa-arms] qsa=verify_gather calls=100 mask=0 decode=0 verify=80 prefill=20
+[stop] reason=eos token=248046 "<|im_end|>" after=248059 "</tool_call>" completion=25 path=spec req=2
+[prefix] no decode-end restore point: edges
+[ledger] request end: 4448 tokens; it reserved 466 MB and the model parks 0 MB; 10675 MB committed at its end of the 11473 MB budget; Metal holds 10507 MB for the process, its footprint is 10902 MB req=2
+  <- 4423+25 tokens streamed [prefill: 113.3 tok/s (4337 cached / 4423 total), decode: 40.2 tok/s] [tool_calls] req=2
+  [disk-cache] persisted 4448/4448 tokens (+1 chunks, 2 ssm-cp, 11.2 MB, 8ms, 0ms waiting on the writer); on SSD=256.0 MB (2 entries)
+  [disk-cache] e2 complete on disk: 4448 tokens, 5 chunks, 2 ssm-cp
+POST /v1/chat/completions (6 msgs, max_tokens=8192, temp=0.60, top_p=0.95, top_k=20, stream=true, thinking=true, sys=14481b, user=93b, tools=2841b, tool_msgs=2) req=3
+  > "ready"
+  prompt=4461 tokens, max_gen=8192, ctx=32768 req=3
+  mtp=enabled (streaming, depth=6) req=3
+[disk-cache] usage 0.18 / 18.3 GB, 2 entries
+[admission] needed=467 MB committed=10675 MB budget=11473 MB verdict=admit req=3
+  [disk-cache] restored 4392/4461 tokens from a held restore point (RAM) in 64ms (ssm@4392), matched 4448, lost 56: no-point
+  [qwen4] MTP head restored (4392 tokens from base 0)
+[prefix] reused 4392 of 4461 prompt tokens from a held restore point (RAM), prefilling 69; lookup and restore 70 ms req=3
+[expert-stream] forward=32 rows=4 wall_ms=95.5 route_ms=47.9 fill_ms=43.3 compute_ms=0.1 other_ms=4.3 fill_gb=0.178 fill_gbps=4.11 fill_bytes_per_row=44470272 hits=689/801 slab_leaks=0 copy_ms=0.0 unions=0 staged_routes=0 bounced_gb=19.507 reshuffled_gb=0.000 reads=43462 reads_direct=0 issued_gb=19.757 pread_s=12.92 fill_s=3.94
+[expert-stream] route forward=32 rows=4 probe=true linear n=30 build_ms=0.01 xwait_ms=23.43 idswait_ms=11.26 read_ms=0.01 full n=10 build_ms=0.00 xwait_ms=9.62 idswait_ms=3.58 read_ms=0.01
+  [engine] GPU busy 659 ms, idle between passes 725 ms (47% busy) since the last request's line req=3
+  [spec-stats] mode=mtp attempts=9 accepts=7 avg_per_round=0.78 per_draft_pct=30.4% depth=6 drafted=23 ext_rounds=0 partial_rounds=9 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=11.42 round_ms=77.09 two_ms_tok=44.71 one_ms_tok=36.85 verdict_round=0 trials=0 width_trials=0 table=4-8k:w2:52.81/1 table_drops=t5/c0/b0/i0 serial_drops=t0/c0/b0 lookup=1/7/0 stalls=0/0 req=3
+  [spec-stats] lookup_table=4-8k:k7:82.5/3 req=3
+  [qsa-arms] qsa=verify_gather calls=120 mask=0 decode=0 verify=100 prefill=20
+[stop] reason=eos token=248046 "<|im_end|>" after=332 "**" completion=17 path=spec req=3
+[prefix] no decode-end restore point: edges
+[ledger] request end: 4478 tokens; it reserved 467 MB and the model parks 0 MB; 10675 MB committed at its end of the 11473 MB budget; Metal holds 10507 MB for the process, its footprint is 10939 MB req=3
+  <- 4461+17 tokens streamed [prefill: 132.0 tok/s (4392 cached / 4461 total), decode: 21.8 tok/s] [stop] req=3
+  [disk-cache] persisted 4478/4478 tokens (+1 chunks, 2 ssm-cp, 11.6 MB, 11ms, 0ms waiting on the writer); on SSD=256.4 MB (2 entries)
+  [disk-cache] e2 complete on disk: 4478 tokens, 5 chunks, 2 ssm-cp
+[disk-cache] usage 0.18 / 18.3 GB, 2 entries
+
+Shutting down gracefully...
+  [disk-cache] wrote 2 held restore points (63.1 MB) on shutdown

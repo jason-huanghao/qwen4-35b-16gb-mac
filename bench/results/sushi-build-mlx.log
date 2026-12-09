@@ -1,0 +1,291 @@
+[build-mlx] SDK 27.2, deployment target 26.2, mlx=64ea011cb65f mlxc=56b2d39fc831 patch=46150343df14 target=26.2
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building MLX for arm64 processor on Darwin
+-- Metal found /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework
+-- Building on macOS 27.0
+-- Building with macOS 27.2 SDK
+-- Building for macOS 26.2
+-- Metal version: 400
+-- Accelerate found /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Accelerate.framework
+-- Downloading json
+-- Using the multi-header code from <repo>/third_party/sushi/lib/.mlx-build/mlx/_deps/json-src/include/
+-- Downloading json for JACCL
+-- Downloading gguflib
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- Performing Test HAS_NULLPTR_WARNING
+-- Performing Test HAS_NULLPTR_WARNING - Success
+-- Configuring done (5.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/third_party/sushi/lib/.mlx-build/mlx
+[  1%] Building CXX object jaccl/CMakeFiles/jaccl.dir/jaccl/tcp.cpp.o
+[  1%] Generating jit/utils.cpp
+[  1%] Generating jit/binary_ops.cpp
+[  1%] Building CXX object mlx/CMakeFiles/mlx_version.dir/version.cpp.o
+[  2%] Generating jit/unary_ops.cpp
+[  2%] Generating jit/scatter.cpp
+[  4%] Building arg_reduce.air
+[  4%] Generating jit/reduce_utils.cpp
+[  4%] Building C object mlx/io/CMakeFiles/gguflib.dir/__/__/_deps/gguflib-src/fp16.c.o
+[  5%] Generating jit/ternary_ops.cpp
+[  5%] Generating compiled_preamble.cpp
+[  5%] Generating jit/masked_scatter.cpp
+[  5%] Built target mlx_version
+[  5%] Built target cpu_compiled_preamble
+[  5%] Built target masked_scatter
+[  5%] Built target binary_ops
+[  5%] Built target ternary_ops
+[  6%] Building CXX object jaccl/CMakeFiles/jaccl.dir/jaccl/rdma.cpp.o
+[  7%] Building C object mlx/io/CMakeFiles/gguflib.dir/__/__/_deps/gguflib-src/gguflib.c.o
+[  8%] Building steel_attention_nax.air
+[  8%] Built target unary_ops
+[  8%] Building CXX object jaccl/CMakeFiles/jaccl.dir/jaccl/mesh.cpp.o
+[  9%] Generating jit/gather.cpp
+[ 10%] Generating jit/gather_front.cpp
+[ 10%] Generating jit/gather_axis.cpp
+[ 10%] Built target scatter
+[ 10%] Built target reduce_utils
+[ 10%] Built target utils
+[ 11%] Building CXX object jaccl/CMakeFiles/jaccl.dir/jaccl/ring.cpp.o
+[ 12%] Generating jit/scatter_axis.cpp
+[ 13%] Generating jit/hadamard.cpp
+[ 13%] Built target gather_axis
+[ 13%] Built target gather
+[ 14%] Building fp_quantized_nax.air
+[ 14%] Built target gather_front
+[ 14%] Building CXX object jaccl/CMakeFiles/jaccl.dir/jaccl/jaccl.cpp.o
+[ 15%] Building gated_delta_update_nax.air
+[ 15%] Built target scatter_axis
+[ 15%] Building quantized_nax.air
+[ 15%] Built target hadamard
+[ 16%] Building steel_gemm_segmented_nax.air
+[ 16%] Linking C static library libgguflib.a
+[ 16%] Built target gguflib
+[ 17%] Building steel_gemm_splitk_nax.air
+[ 17%] Building steel_gemm_gather_nax.air
+[ 17%] Building steel_gemm_fused_nax.air
+[ 17%] Building steel_attention.air
+[ 17%] Building gemv_masked.air
+[ 18%] Building gemv.air
+[ 18%] Building steel_gemm_segmented.air
+[ 18%] Building steel_gemm_splitk.air
+[ 19%] Building steel_gemm_masked.air
+[ 20%] Building steel_gemm_gather.air
+[ 21%] Building steel_gemm_fused.air
+[ 21%] Building steel_conv_general.air
+[ 22%] Building steel_conv_3d.air
+[ 22%] Building steel_conv.air
+[ 23%] Building unary.air
+[ 23%] Building ternary.air
+[ 24%] Building sort.air
+[ 25%] Building searchsorted.air
+[ 25%] Building cross_entropy.air
+[ 25%] Building logsumexp.air
+[ 25%] Building softmax.air
+[ 25%] Building scan.air
+[ 25%] Building fp_quantized.air
+[ 26%] Building quantized.air
+[ 26%] Building reduce.air
+[ 27%] Building fft.air
+[ 28%] Building copy.air
+[ 29%] Building binary_two.air
+[ 30%] Linking CXX shared library libjaccl.dylib
+[ 30%] Built target jaccl
+[ 30%] Building binary.air
+[ 30%] Building arange.air
+[ 30%] Building fence.air
+[ 30%] Building gated_delta_update.air
+[ 31%] Building scaled_dot_product_attention.air
+[ 31%] Building rope.air
+[ 32%] Building rms_norm.air
+[ 33%] Building random.air
+[ 34%] Building layer_norm.air
+[ 34%] Building gather_mm_offsets.air
+[ 35%] Building dot.air
+[ 35%] Building conv.air
+[ 36%] Building mlx.metallib
+[ 36%] Built target mlx-metallib
+[ 36%] Building CXX object CMakeFiles/mlx.dir/mlx/dtype.cpp.o
+[ 38%] Building CXX object CMakeFiles/mlx.dir/mlx/dtype_utils.cpp.o
+[ 38%] Building CXX object CMakeFiles/mlx.dir/mlx/array.cpp.o
+[ 38%] Building CXX object CMakeFiles/mlx.dir/mlx/compile.cpp.o
+[ 39%] Building CXX object CMakeFiles/mlx.dir/mlx/einsum.cpp.o
+[ 40%] Building CXX object CMakeFiles/mlx.dir/mlx/device.cpp.o
+[ 40%] Building CXX object CMakeFiles/mlx.dir/mlx/export.cpp.o
+[ 40%] Building CXX object CMakeFiles/mlx.dir/mlx/ops.cpp.o
+[ 41%] Building CXX object CMakeFiles/mlx.dir/mlx/primitives.cpp.o
+[ 41%] Building CXX object CMakeFiles/mlx.dir/mlx/graph_utils.cpp.o
+[ 42%] Building CXX object CMakeFiles/mlx.dir/mlx/fft.cpp.o
+[ 42%] Building CXX object CMakeFiles/mlx.dir/mlx/fast.cpp.o
+[ 43%] Building CXX object CMakeFiles/mlx.dir/mlx/random.cpp.o
+[ 43%] Building CXX object CMakeFiles/mlx.dir/mlx/scheduler.cpp.o
+[ 44%] Building CXX object CMakeFiles/mlx.dir/mlx/stream.cpp.o
+[ 44%] Building CXX object CMakeFiles/mlx.dir/mlx/transforms.cpp.o
+[ 44%] Building CXX object CMakeFiles/mlx.dir/mlx/linalg.cpp.o
+[ 45%] Building CXX object CMakeFiles/mlx.dir/mlx/utils.cpp.o
+[ 46%] Building CXX object CMakeFiles/mlx.dir/mlx/memory.cpp.o
+[ 46%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/broadcasting.cpp.o
+[ 47%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/compiled.cpp.o
+[ 47%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/common.cpp.o
+[ 48%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/load.cpp.o
+[ 48%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/metal_kernel.cpp.o
+[ 49%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/reduce.cpp.o
+[ 49%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/slicing.cpp.o
+[ 50%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/common/utils.cpp.o
+[ 50%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/device_info.cpp.o
+[ 51%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/arg_reduce.cpp.o
+[ 51%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/binary.cpp.o
+[ 52%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/conv.cpp.o
+[ 52%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/copy.cpp.o
+[ 53%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/distributed.cpp.o
+[ 53%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/eig.cpp.o
+[ 54%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/eigh.cpp.o
+[ 54%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/encoder.cpp.o
+[ 55%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/fft.cpp.o
+[ 55%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/hadamard.cpp.o
+[ 56%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/matmul.cpp.o
+[ 56%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/gemms/cblas.cpp.o
+[ 57%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/masked_mm.cpp.o
+[ 57%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/primitives.cpp.o
+[ 58%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/quantized.cpp.o
+[ 58%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/reduce.cpp.o
+[ 59%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/scan.cpp.o
+[ 59%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/select.cpp.o
+[ 60%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/softmax.cpp.o
+[ 60%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/logsumexp.cpp.o
+[ 61%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/sort.cpp.o
+[ 61%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/threefry.cpp.o
+[ 62%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/indexing.cpp.o
+[ 62%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/luf.cpp.o
+[ 63%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/qrf.cpp.o
+[ 63%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/svd.cpp.o
+[ 64%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/inverse.cpp.o
+[ 64%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/cholesky.cpp.o
+[ 65%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/unary.cpp.o
+[ 65%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/eval.cpp.o
+[ 66%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/compiled_preamble.cpp.o
+[ 66%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/gemms/bnns.cpp.o
+[ 67%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/compiled.cpp.o
+[ 67%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cpu/jit_compiler.cpp.o
+[ 68%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/primitives.cpp.o
+[ 68%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/ops.cpp.o
+[ 69%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/distributed.cpp.o
+[ 69%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/utils.cpp.o
+[ 70%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/mpi/mpi.cpp.o
+[ 70%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/ring/ring.cpp.o
+[ 71%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/nccl/no_nccl.cpp.o
+[ 71%] Building CXX object CMakeFiles/mlx.dir/mlx/distributed/jaccl/jaccl.cpp.o
+[ 72%] Building CXX object CMakeFiles/mlx.dir/mlx/io/load.cpp.o
+[ 72%] Building CXX object CMakeFiles/mlx.dir/mlx/io/safetensors.cpp.o
+[ 73%] Building CXX object CMakeFiles/mlx.dir/mlx/io/gguf.cpp.o
+[ 73%] Building CXX object CMakeFiles/mlx.dir/mlx/io/gguf_quants.cpp.o
+[ 74%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/utils.cpp.o
+[ 74%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/unary_ops.cpp.o
+[ 75%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/binary_ops.cpp.o
+[ 75%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/ternary_ops.cpp.o
+[ 76%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/reduce_utils.cpp.o
+[ 76%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/scatter.cpp.o
+[ 77%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/masked_scatter.cpp.o
+[ 77%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/gather.cpp.o
+[ 78%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/gather_front.cpp.o
+[ 78%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/gather_axis.cpp.o
+[ 79%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/scatter_axis.cpp.o
+[ 79%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/jit/hadamard.cpp.o
+[ 80%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/nojit_kernels.cpp.o
+[ 80%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/allocator.cpp.o
+[ 81%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/binary.cpp.o
+[ 81%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/device_info.cpp.o
+[ 82%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/compiled.cpp.o
+[ 82%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/conv.cpp.o
+[ 83%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/copy.cpp.o
+[ 83%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/custom_kernel.cpp.o
+[ 84%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/distributed.cpp.o
+[ 85%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/event.cpp.o
+[ 85%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/device.cpp.o
+[ 85%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/eval.cpp.o
+[ 86%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/fence.cpp.o
+[ 86%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/fft.cpp.o
+[ 87%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/hadamard.cpp.o
+[ 87%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/indexing.cpp.o
+[ 88%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/logsumexp.cpp.o
+[ 88%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/cross_entropy.cpp.o
+[ 89%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/matmul.cpp.o
+[ 89%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/scaled_dot_product_attention.cpp.o
+[ 90%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/gated_delta_update.cpp.o
+[ 90%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/metal.cpp.o
+[ 91%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/primitives.cpp.o
+[ 91%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/quantized.cpp.o
+[ 92%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/normalization.cpp.o
+[ 92%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/rope.cpp.o
+[ 93%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/scan.cpp.o
+[ 93%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/slicing.cpp.o
+[ 94%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/softmax.cpp.o
+[ 94%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/sort.cpp.o
+[ 95%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/reduce.cpp.o
+[ 95%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/ternary.cpp.o
+[ 96%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/unary.cpp.o
+[ 96%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/resident.cpp.o
+[ 97%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/metal/utils.cpp.o
+[ 97%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/cuda/no_cuda.cpp.o
+[ 98%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/gpu/copy.cpp.o
+[ 98%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/gpu/primitives.cpp.o
+[100%] Building CXX object CMakeFiles/mlx.dir/mlx/backend/gpu/slicing.cpp.o
+[100%] Linking CXX shared library libmlx.dylib
+[100%] Built target mlx
+-- The CXX compiler identification is AppleClang 21.0.0.21000401
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found MLX: <repo>/third_party/sushi/lib/mlx/lib/libmlx.dylib
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/third_party/sushi/lib/.mlx-build/mlxc
+[  3%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/device.cpp.o
+[ 11%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/cuda.cpp.o
+[ 11%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/closure.cpp.o
+[ 14%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/fast.cpp.o
+[ 22%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/fft.cpp.o
+[ 22%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/export.cpp.o
+[ 25%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/compile.cpp.o
+[ 33%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/distributed.cpp.o
+[ 33%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/array.cpp.o
+[ 37%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/error.cpp.o
+[ 40%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/graph_utils.cpp.o
+[ 44%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/distributed_group.cpp.o
+[ 48%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/io.cpp.o
+[ 51%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/io_types.cpp.o
+[ 55%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/linalg.cpp.o
+[ 59%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/map.cpp.o
+[ 62%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/memory.cpp.o
+[ 66%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/metal.cpp.o
+[ 70%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/ops.cpp.o
+[ 74%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/random.cpp.o
+[ 77%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/stream.cpp.o
+[ 81%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/string.cpp.o
+[ 85%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/transforms.cpp.o
+[ 88%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/transforms_impl.cpp.o
+[ 92%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/vector.cpp.o
+[ 96%] Building CXX object CMakeFiles/mlxc.dir/mlx/c/version.cpp.o
+[100%] Linking CXX shared library libmlxc.dylib
+[100%] Built target mlxc
+[build-mlx] staged lib/mlx OK: 6322 NAX symbol hits, minos 26.2
+EXIT 0

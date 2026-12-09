@@ -1,0 +1,15 @@
+splash-q4km tool1: PASS 40 tok 5s tool_calls
+splash-q4km tool2: PASS 75 tok 5s tool_calls
+splash-q4km tool3: PASS 42 tok 4s tool_calls
+splash-q4km tool4: PASS 38 tok 2s tool_calls
+splash-q4km tool5: PASS 13 tok 1s stop
+splash-q4km tool6: PASS 74 tok 5s tool_calls
+splash-q4km TOTAL 6/6, cut off 0, 282 tokens, 0.4 min
+splash-q4km code1: FAIL 1219 tok 46s stop
+splash-q4km code2: PASS 1021 tok 39s stop
+splash-q4km code3: PASS 721 tok 28s stop
+splash-q4km code4: PASS 2278 tok 90s stop
+splash-q4km code5: PASS 1963 tok 70s stop
+splash-q4km code6: PASS 3370 tok 124s stop
+splash-q4km TOTAL 11/12, cut off 0, 10854 tokens, 7.0 min
+QUALITY_DONE
