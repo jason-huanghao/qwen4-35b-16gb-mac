@@ -74,12 +74,14 @@ What was tried and **not** adopted (details in `docs/`):
 | Expert pick-tolerance 0.15 / 0.3 | +2% / +5% | under the bar for a lossy change |
 | MTP off past a context length (`--max-mtp-ctx`) | MTP is +11–36% faster at every length up to 30k tokens (MTP 37–46, off 32–35 tok/s) | it never loses, so no ceiling |
 | Budget 11.5 to avoid swap | no swap at 12 either: a full benchmark run wrote 7–18 MiB to disk at 12 GiB; decode −6 to −13% at 11.5 | keep 12 |
+| Expert read-ahead for Qwen4, written in a sushi fork (predict layer l+2's experts from layer l, read them in the background) | unmetered −7%; metered, one guess per row +0.6% (noise) | only ~22% of guessed experts get used, so the wrong reads cost what the right ones save |
+| sushi's deferred expert verify | 0% (34.1 vs 34.3 tok/s without MTP) | decode here is GPU-bound |
 | Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
 | [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
 | [Strata](https://github.com/niko1221/strata) engine, built and run | read-ahead +2–3%, one-read-per-expert file +4% | sushi is ahead on decode and prefill like-for-like |
 | [nanoattention](https://github.com/justrach/nanoattention) | — | needs the whole model resident (48 GB+ RAM); its prefix-cache and n-gram-draft ideas are already in sushi |
 
-The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only about 14% of decode time with sushi `main` (5.4 of 39.6 ms per step); the rest is GPU work. sushi has no expert read-ahead for Qwen4 yet; a perfect one would add at most ~16% to decode, and prefill already reads at 5.9 GB/s against the SSD's ~7 GB/s.
+The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only about 14% of decode time with sushi `main` (5.4 of 39.6 ms per step); the rest is GPU work. sushi has no expert read-ahead for Qwen4 yet; a perfect one would add at most ~16% to decode, and prefill already reads at 5.9 GB/s against the SSD's ~7 GB/s. A read-ahead built and measured on this Mac gained nothing (table above).
 
 ## Quick start
 

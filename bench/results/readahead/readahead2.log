@@ -1,0 +1,42 @@
+{"tag": "raoff_10", "decode_tok_s": 46.97, "tokens": 1980, "wall_tok_s": 43.28, "draft_accept": null, "per_prompt": [52.4, 47.0, 43.2, 42.4, 51.4], "prompt_n": 4940, "prompt_tok_s": 804.6}
+{"tag": "raoff_10", "prompt_n": 11913, "prompt_tok_s": 861.4}
+fill_gbps=4.49 hits=658/731 avg_per_round=1.31 per_draft_pct=89.5% runtime_disabled=false 
+total = 2048.00M  used = 1314.94M  free = 733.06M  (encrypted)
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default loop_exit_cos=null
+[expert-spec] kept 1 of 1 speculated layers
+[expert-spec] kept 13917 of 20000 speculated layers
+{"tag": "raonm1_10", "decode_tok_s": 47.79, "tokens": 1991, "wall_tok_s": 43.98, "draft_accept": null, "per_prompt": [51.1, 47.0, 45.5, 43.5, 53.1], "prompt_n": 4940, "prompt_tok_s": 804.8}
+{"tag": "raonm1_10", "prompt_n": 12243, "prompt_tok_s": 868.5}
+fill_gbps=3.35 hits=678/693 avg_per_round=1.31 per_draft_pct=89.5% runtime_disabled=false 
+total = 2048.00M  used = 1314.94M  free = 733.06M  (encrypted)
+[expert-spec] kept 15306 of 20000 speculated layers
+[expert-stream] read-ahead: 24576 predictions, 6457 jobs queued, 6457 read 7543 experts (115 skipped for lack of credit) in 4578.1 ms, the host waited 95.6 ms for them
+[expert-stream] read-ahead: 32768 predictions, 8470 jobs queued, 8470 read 9870 experts (135 skipped for lack of credit) in 5985.9 ms, the host waited 127.2 ms for them
+{"tag": "raoff_11", "decode_tok_s": 47.91, "tokens": 1928, "wall_tok_s": 44.01, "draft_accept": null, "per_prompt": [52.7, 46.4, 45.9, 42.1, 53.2], "prompt_n": 4940, "prompt_tok_s": 804.9}
+{"tag": "raoff_11", "prompt_n": 12240, "prompt_tok_s": 868.3}
+fill_gbps=4.26 hits=868/935 avg_per_round=1.50 per_draft_pct=62.1% runtime_disabled=false 
+total = 2048.00M  used = 1314.94M  free = 733.06M  (encrypted)
+[model-settings] ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw: ctx=32768 kv=8 mtp=on memory_budget_gb=12.0 ssd_budget_gb=0 ssd_prefetch=null preserve_thinking=default vision=default ds41_cooler=default qwen_cooler=default max_tokens=0 yarn_factor=0 expert_cache_bias=low prefill_chunk_max=2048 prefill_chunk_min=null prefix_cache_disk_gb=null prefix_cache_mem_gb=null.null loop=default loop_depth=null loop_cd_omega=null loop_cd_ref=default loop_exit_cos=null
+[expert-spec] kept 1 of 1 speculated layers
+[expert-spec] kept 14508 of 20000 speculated layers
+{"tag": "raonm1_11", "decode_tok_s": 47.27, "tokens": 1999, "wall_tok_s": 43.51, "draft_accept": null, "per_prompt": [53.6, 47.0, 44.4, 41.7, 51.7], "prompt_n": 4940, "prompt_tok_s": 802.7}
+{"tag": "raonm1_11", "prompt_n": 12243, "prompt_tok_s": 864.0}
+fill_gbps=3.95 hits=247/320 avg_per_round=1.73 per_draft_pct=79.2% runtime_disabled=false 
+total = 2048.00M  used = 1314.94M  free = 733.06M  (encrypted)
+[expert-spec] kept 14831 of 20000 speculated layers
+[expert-stream] read-ahead: 24576 predictions, 7336 jobs queued, 7336 read 8825 experts (108 skipped for lack of credit) in 5401.4 ms, the host waited 99.8 ms for them
+[expert-stream] read-ahead: 32768 predictions, 10116 jobs queued, 10116 read 12266 experts (133 skipped for lack of credit) in 7535.3 ms, the host waited 146.0 ms for them
+{"tag": "raoff_12", "decode_tok_s": 45.68, "tokens": 2000, "wall_tok_s": 42.24, "draft_accept": null, "per_prompt": [52.3, 45.2, 41.6, 42.3, 48.7], "prompt_n": 4940, "prompt_tok_s": 808.7}
+{"tag": "raoff_12", "prompt_n": 12241, "prompt_tok_s": 869.1}
+fill_gbps=6.14 hits=4111/7926 avg_per_round=1.73 per_draft_pct=61.3% runtime_disabled=false 
+total = 2048.00M  used = 1314.94M  free = 733.06M  (encrypted)
+[expert-spec] kept 1 of 1 speculated layers
+[expert-spec] kept 14592 of 20000 speculated layers
+[expert-spec] kept 29350 of 40000 speculated layers
+{"tag": "raonm1_12", "decode_tok_s": 45.09, "tokens": 1943, "wall_tok_s": 41.59, "draft_accept": null, "per_prompt": [51.3, 43.1, 42.6, 38.3, 52.1], "prompt_n": 4940, "prompt_tok_s": 805.0}
+{"tag": "raonm1_12", "prompt_n": 12244, "prompt_tok_s": 866.9}
+fill_gbps=2.72 hits=683/697 avg_per_round=1.73 per_draft_pct=67.9% runtime_disabled=false 
+total = 2048.00M  used = 1323.88M  free = 724.12M  (encrypted)
+[expert-spec] kept 14778 of 20000 speculated layers
+[expert-stream] read-ahead: 24576 predictions, 7010 jobs queued, 7010 read 8495 experts (102 skipped for lack of credit) in 6107.9 ms, the host waited 393.7 ms for them
+[expert-stream] read-ahead: 32768 predictions, 9415 jobs queued, 9414 read 11393 experts (133 skipped for lack of credit) in 7841.0 ms, the host waited 432.6 ms for them
