@@ -1,0 +1,16 @@
+loaded with a 12 GiB budget on port 12345 (cooler engine)
+{"tag": "script_cooler", "decode_tok_s": 44.84, "tokens": 2000, "wall_tok_s": 40.87, "draft_accept": null, "per_prompt": [52.8, 47.8, 39.2, 37.1, 52.0], "prompt_n": 4940, "prompt_tok_s": 751.1}
+{"tag": "script_cooler", "prompt_n": 12245, "prompt_tok_s": 825.2}
+{"tag": "script_cooler", "tokens": 916, "wall_tok_s": 40.54}
+loaded with a 11 GiB budget on port 12345 (mlx engine)
+{"tag": "script_mlx4k", "decode_tok_s": 52.18, "tokens": 1973, "wall_tok_s": 48.31, "draft_accept": null, "per_prompt": [58.8, 49.8, 51.0, 43.8, 60.4], "prompt_n": 4940, "prompt_tok_s": 707.9}
+{"tag": "script_mlx4k", "prompt_n": 12240, "prompt_tok_s": 792.7}
+{"tag": "script_mlx4k", "tokens": 1009, "wall_tok_s": 43.84}
+loaded with a 12 GiB budget on port 12345 (cooler engine)
+{"tag": "script_cooler", "decode_tok_s": 45.49, "tokens": 1944, "wall_tok_s": 42.38, "draft_accept": null, "per_prompt": [52.3, 41.5, 45.8, 40.3, 49.0], "prompt_n": 4940, "prompt_tok_s": 750.5}
+{"tag": "script_cooler", "prompt_n": 12245, "prompt_tok_s": 825.8}
+{"tag": "script_cooler", "tokens": 975, "wall_tok_s": 38.7}
+loaded with a 11 GiB budget on port 12345 (mlx engine)
+{"tag": "script_mlx4k", "decode_tok_s": 54.0, "tokens": 1962, "wall_tok_s": 49.81, "draft_accept": null, "per_prompt": [60.1, 50.2, 52.5, 49.3, 59.3], "prompt_n": 4940, "prompt_tok_s": 707.0}
+{"tag": "script_mlx4k", "prompt_n": 12240, "prompt_tok_s": 792.7}
+{"tag": "script_mlx4k", "tokens": 958, "wall_tok_s": 43.8}

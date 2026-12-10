@@ -1,0 +1,4 @@
+{"tag": "dftrace_auto", "decode_tok_s": 41.51, "tokens": 2000, "wall_tok_s": 38.3, "draft_accept": null, "per_prompt": [47.9, 47.7, 38.8, 36.4, 39.4], "prompt_n": 4940, "prompt_tok_s": 749.8}
+{"tag": "dftrace_auto", "tokens": 924, "wall_tok_s": 49.09}
+fill_gbps=4.74 hits=1155/1272 avg_per_round=2.30 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 993.62M  free = 1054.38M  (encrypted)

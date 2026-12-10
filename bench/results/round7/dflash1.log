@@ -1,0 +1,40 @@
+{"tag": "df_cooler12mtp_1", "decode_tok_s": 45.11, "tokens": 1978, "wall_tok_s": 41.89, "draft_accept": null, "per_prompt": [45.8, 42.9, 46.5, 39.5, 52.5], "prompt_n": 4940, "prompt_tok_s": 810.9}
+{"tag": "df_cooler12mtp_1", "tokens": 926, "wall_tok_s": 44.88}
+fill_gbps=4.17 hits=769/786 avg_per_round=1.47 per_draft_pct=71.1% runtime_disabled=false 
+total = 2048.00M  used = 1025.62M  free = 1022.38M  (encrypted)
+cooler12mtp 1 rounds=1305 tokens_per_verify=2.21
+{"tag": "df_mlx11mtp_1", "decode_tok_s": 52.27, "tokens": 1987, "wall_tok_s": 47.73, "draft_accept": null, "per_prompt": [52.7, 51.4, 52.6, 47.2, 58.5], "prompt_n": 4940, "prompt_tok_s": 770.5}
+{"tag": "df_mlx11mtp_1", "tokens": 888, "wall_tok_s": 46.91}
+fill_gbps=3.79 hits=604/620 avg_per_round=1.29 per_draft_pct=78.5% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11mtp 1 rounds=1337 tokens_per_verify=2.13
+{"tag": "df_mlx11df_1", "decode_tok_s": 41.6, "tokens": 2000, "wall_tok_s": 38.39, "draft_accept": null, "per_prompt": [48.5, 48.0, 38.8, 36.3, 39.3], "prompt_n": 4940, "prompt_tok_s": 748.6}
+{"tag": "df_mlx11df_1", "tokens": 924, "wall_tok_s": 49.61}
+fill_gbps=4.81 hits=1155/1272 avg_per_round=2.30 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11df 1 rounds=678 tokens_per_verify=2.72
+{"tag": "df_mlx11df8_1", "decode_tok_s": 37.44, "tokens": 1934, "wall_tok_s": 34.75, "draft_accept": null, "per_prompt": [39.6, 37.1, 36.8, 35.4, 38.3], "prompt_n": 4940, "prompt_tok_s": 752.9}
+{"tag": "df_mlx11df8_1", "tokens": 937, "wall_tok_s": 46.82}
+fill_gbps=4.71 hits=1228/1276 avg_per_round=3.58 per_draft_pct=51.2% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11df8 1 rounds=316 tokens_per_verify=3.65
+{"tag": "df_cooler12mtp_2", "decode_tok_s": 46.61, "tokens": 1967, "wall_tok_s": 43.01, "draft_accept": null, "per_prompt": [52.6, 45.2, 43.0, 42.4, 51.4], "prompt_n": 4940, "prompt_tok_s": 811.2}
+{"tag": "df_cooler12mtp_2", "tokens": 942, "wall_tok_s": 43.8}
+fill_gbps=2.27 hits=603/609 avg_per_round=1.48 per_draft_pct=73.6% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+cooler12mtp 2 rounds=1322 tokens_per_verify=2.18
+{"tag": "df_mlx11mtp_2", "decode_tok_s": 50.07, "tokens": 2000, "wall_tok_s": 45.74, "draft_accept": null, "per_prompt": [59.2, 50.2, 48.0, 46.8, 48.0], "prompt_n": 4940, "prompt_tok_s": 770.6}
+{"tag": "df_mlx11mtp_2", "tokens": 1033, "wall_tok_s": 47.0}
+fill_gbps=3.39 hits=731/736 avg_per_round=1.90 per_draft_pct=61.2% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11mtp 2 rounds=1305 tokens_per_verify=2.29
+{"tag": "df_mlx11df_2", "decode_tok_s": 41.51, "tokens": 2000, "wall_tok_s": 38.31, "draft_accept": null, "per_prompt": [48.4, 48.0, 38.7, 36.3, 39.2], "prompt_n": 4940, "prompt_tok_s": 752.4}
+{"tag": "df_mlx11df_2", "tokens": 924, "wall_tok_s": 49.8}
+fill_gbps=4.82 hits=1155/1272 avg_per_round=2.30 per_draft_pct=73.1% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11df 2 rounds=678 tokens_per_verify=2.72
+{"tag": "df_mlx11df8_2", "decode_tok_s": 37.36, "tokens": 1934, "wall_tok_s": 34.69, "draft_accept": null, "per_prompt": [39.5, 36.9, 36.7, 35.4, 38.3], "prompt_n": 4940, "prompt_tok_s": 749.9}
+{"tag": "df_mlx11df8_2", "tokens": 937, "wall_tok_s": 46.82}
+fill_gbps=4.70 hits=1228/1276 avg_per_round=3.58 per_draft_pct=51.2% runtime_disabled=false 
+total = 2048.00M  used = 1017.62M  free = 1030.38M  (encrypted)
+mlx11df8 2 rounds=316 tokens_per_verify=3.65

@@ -1,0 +1,45 @@
+{"tag": "depth_nomtp_1", "decode_tok_s": 34.7, "tokens": 1906, "wall_tok_s": 32.85, "draft_accept": null, "per_prompt": [36.0, 33.2, 34.7, 34.4, 35.3], "prompt_n": 4940, "prompt_tok_s": 858.4}
+fill_gbps=3.31 hits=316/320 
+total = 2048.00M  used = 654.31M  free = 1393.69M  (encrypted)
+{"tag": "depth_auto_1", "decode_tok_s": 46.34, "tokens": 2000, "wall_tok_s": 42.95, "draft_accept": null, "per_prompt": [56.3, 46.7, 39.3, 40.3, 54.2], "prompt_n": 4940, "prompt_tok_s": 805.8}
+fill_gbps=4.29 hits=588/644 avg_per_round=1.75 per_draft_pct=70.0% runtime_disabled=false 
+total = 2048.00M  used = 838.62M  free = 1209.38M  (encrypted)
+avg_per_round=1.75
+per_draft_pct=70.0%
+round_ms=86.20
+table=4-8k:
+{"tag": "depth_d1_1", "decode_tok_s": 47.81, "tokens": 2000, "wall_tok_s": 44.26, "draft_accept": null, "per_prompt": [53.3, 45.7, 48.2, 43.2, 49.9], "prompt_n": 4940, "prompt_tok_s": 807.0}
+fill_gbps=4.36 hits=451/502 avg_per_round=0.83 per_draft_pct=83.3% runtime_disabled=false 
+total = 2048.00M  used = 863.31M  free = 1184.69M  (encrypted)
+avg_per_round=0.83
+per_draft_pct=83.3%
+round_ms=55.08
+table=4-8k:
+{"tag": "depth_d2_1", "decode_tok_s": 48.04, "tokens": 1997, "wall_tok_s": 44.3, "draft_accept": null, "per_prompt": [52.3, 47.7, 46.6, 41.9, 53.6], "prompt_n": 4940, "prompt_tok_s": 806.8}
+fill_gbps=3.41 hits=654/665 avg_per_round=1.75 per_draft_pct=87.5% runtime_disabled=false 
+total = 2048.00M  used = 859.44M  free = 1188.56M  (encrypted)
+avg_per_round=1.75
+per_draft_pct=87.5%
+round_ms=67.47
+table=4-8k:
+{"tag": "depth_d3_1", "decode_tok_s": 44.49, "tokens": 1927, "wall_tok_s": 41.24, "draft_accept": null, "per_prompt": [51.2, 45.1, 42.3, 35.9, 49.6], "prompt_n": 4940, "prompt_tok_s": 807.9}
+fill_gbps=4.37 hits=730/803 avg_per_round=1.75 per_draft_pct=58.3% runtime_disabled=false 
+total = 2048.00M  used = 914.00M  free = 1134.00M  (encrypted)
+avg_per_round=1.75
+per_draft_pct=58.3%
+round_ms=79.02
+table=4-8k:
+{"tag": "depth_d4_1", "decode_tok_s": 39.57, "tokens": 2000, "wall_tok_s": 37.05, "draft_accept": null, "per_prompt": [44.9, 39.5, 36.2, 33.9, 46.1], "prompt_n": 4940, "prompt_tok_s": 807.4}
+fill_gbps=3.61 hits=977/1009 avg_per_round=1.75 per_draft_pct=43.8% runtime_disabled=false 
+total = 2048.00M  used = 906.00M  free = 1142.00M  (encrypted)
+avg_per_round=1.75
+per_draft_pct=43.8%
+round_ms=100.45
+table=4-8k:
+{"tag": "depth_d6_1", "decode_tok_s": 30.06, "tokens": 2000, "wall_tok_s": 28.59, "draft_accept": null, "per_prompt": [35.0, 30.9, 27.8, 24.3, 35.5], "prompt_n": 4940, "prompt_tok_s": 806.1}
+fill_gbps=3.91 hits=1068/1110 avg_per_round=2.67 per_draft_pct=44.4% runtime_disabled=false 
+total = 2048.00M  used = 898.00M  free = 1150.00M  (encrypted)
+avg_per_round=2.67
+per_draft_pct=44.4%
+round_ms=137.50
+table=4-8k:

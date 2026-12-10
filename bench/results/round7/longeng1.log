@@ -1,0 +1,28 @@
+le-cooler12_1 2000 {'prompt_n': 2493, 'decode': 42.2, 'out': 320}
+le-cooler12_1 8000 {'prompt_n': 10089, 'decode': 44.1, 'out': 320}
+le-cooler12_1 16000 {'prompt_n': 20289, 'decode': 43.1, 'out': 320}
+le-cooler12_1 24000 {'prompt_n': 30484, 'decode': 42.6, 'out': 320}
+fill_gbps=3.17 hits=550/552 avg_per_round=0.90 per_draft_pct=65.8% runtime_disabled=false 
+total = 2048.00M  used = 1072.19M  free = 975.81M  (encrypted)
+cooler12 1 swapouts=14760 disk_write_mib=270
+le-mlx11_1 2000 {'prompt_n': 2493, 'decode': 47.8, 'out': 320}
+le-mlx11_1 8000 {'prompt_n': 10089, 'decode': 50.9, 'out': 320}
+le-mlx11_1 16000 {'prompt_n': 20287, 'decode': 46.6, 'out': 320}
+le-mlx11_1 24000 {'prompt_n': 30483, 'decode': 49.2, 'out': 320}
+fill_gbps=3.25 hits=494/499 avg_per_round=0.98 per_draft_pct=74.2% runtime_disabled=false 
+total = 2048.00M  used = 1064.19M  free = 983.81M  (encrypted)
+mlx11 1 swapouts=0 disk_write_mib=14
+le-cooler12_2 2000 {'prompt_n': 2493, 'decode': 42.1, 'out': 320}
+le-cooler12_2 8000 {'prompt_n': 10096, 'decode': 46.9, 'out': 320}
+le-cooler12_2 16000 {'prompt_n': 20289, 'decode': 39.2, 'out': 320}
+le-cooler12_2 24000 {'prompt_n': 30481, 'decode': 39.6, 'out': 320}
+fill_gbps=4.54 hits=645/684 avg_per_round=1.21 per_draft_pct=49.0% runtime_disabled=false 
+total = 2048.00M  used = 1056.19M  free = 991.81M  (encrypted)
+cooler12 2 swapouts=0 disk_write_mib=15
+le-mlx11_2 2000 {'prompt_n': 2491, 'decode': 47.4, 'out': 320}
+le-mlx11_2 8000 {'prompt_n': 10098, 'decode': 44.5, 'out': 320}
+le-mlx11_2 16000 {'prompt_n': 20293, 'decode': 45.7, 'out': 320}
+le-mlx11_2 24000 {'prompt_n': 30483, 'decode': 48.2, 'out': 320}
+fill_gbps=4.09 hits=739/761 avg_per_round=1.12 per_draft_pct=71.9% runtime_disabled=false 
+total = 2048.00M  used = 1032.19M  free = 1015.81M  (encrypted)
+mlx11 2 swapouts=0 disk_write_mib=15

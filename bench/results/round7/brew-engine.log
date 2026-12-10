@@ -1,0 +1,16 @@
+loaded with a 12 GiB budget on port 12345 (cooler engine)
+qwen4] forwards: on Sushi Cooler
+{"tag": "brew_cooler", "decode_tok_s": 45.26, "tokens": 2000, "wall_tok_s": 41.85, "draft_accept": null, "per_prompt": [51.8, 44.2, 42.0, 40.9, 49.2], "prompt_n": 4940, "prompt_tok_s": 675.6}
+{"tag": "brew_cooler", "prompt_n": 12243, "prompt_tok_s": 748.0}
+loaded with a 11 GiB budget on port 12345 (mlx engine)
+qwen4] forwards: on MLX because 
+{"tag": "brew_mlx", "decode_tok_s": 46.36, "tokens": 1950, "wall_tok_s": 41.69, "draft_accept": null, "per_prompt": [41.7, 44.4, 46.6, 45.3, 56.1], "prompt_n": 4940, "prompt_tok_s": 540.9}
+{"tag": "brew_mlx", "prompt_n": 12240, "prompt_tok_s": 714.6}
+loaded with a 12 GiB budget on port 12345 (cooler engine)
+qwen4] forwards: on Sushi Cooler
+{"tag": "brew_cooler", "decode_tok_s": 43.78, "tokens": 2000, "wall_tok_s": 40.45, "draft_accept": null, "per_prompt": [46.4, 41.1, 42.9, 39.7, 50.3], "prompt_n": 4940, "prompt_tok_s": 675.4}
+{"tag": "brew_cooler", "prompt_n": 12243, "prompt_tok_s": 746.4}
+loaded with a 11 GiB budget on port 12345 (mlx engine)
+qwen4] forwards: on MLX because 
+{"tag": "brew_mlx", "decode_tok_s": 46.75, "tokens": 2000, "wall_tok_s": 43.09, "draft_accept": null, "per_prompt": [58.3, 43.1, 36.8, 45.6, 57.1], "prompt_n": 4940, "prompt_tok_s": 640.6}
+{"tag": "brew_mlx", "prompt_n": 12240, "prompt_tok_s": 712.8}

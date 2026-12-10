@@ -6,9 +6,9 @@ The 4bpw pack is meant for 32 GB+ Macs. Here it runs with [sushi](https://github
 
 | | Result |
 |---|---|
-| Decode | **39–47 tok/s** at 32k context depending on the benchmark and sushi build (see below), 31–37 tok/s inside a pi agent session (measured with 1.9.2) |
+| Decode | **39–47 tok/s** at 32k context depending on the benchmark and sushi build (see below); **46–54 tok/s** with sushi `main` on its MLX engine (the default since round 7); 31–37 tok/s inside a pi agent session (measured with 1.9.2) |
 | Prompt reading (prefill) | ~780–870 tok/s, up to ~1,100 with `CHUNK=4096`; repeated agent prefixes are reused from a 512 MB RAM cache (the SSD prefix tier is off to spare the SSD) |
-| RAM | 12 GiB budget; the other ~45 GiB of the pack stay on the SSD |
+| RAM | 11 GiB budget on the MLX engine (12 on Sushi Cooler); the other ~45 GiB of the pack stay on the SSD |
 | Fidelity | KLD 0.049 against exact 4bpw, better than the exact 3bpw pack (0.112) |
 | Starting point | 18.9 tok/s with SSD streaming alone; 42.4 on the same benchmark after tuning (16k context): **2.2× faster**, before the 8-reader change |
 
@@ -61,6 +61,7 @@ needs the Xcode command-line tools): it builds a newer sushi that decodes about 
 | 32k context, prefill chunk 2048 (deployed) | 38.7 | chunk size keeps 32k context fitting next to the 12 GiB budget |
 | + 8 SSD readers instead of 4 | +5.5% | the SSD needs 8+ parallel reads at sushi's ~0.24 MB read size; prefill +7%, output byte-identical |
 | + sushi `main` (1.9.3-dev2, has the merged 8-reader PR) | +6.3% | newer Qwen4 kernels; prefill +2–3%, same tool and code scores |
+| + sushi's MLX engine (`--qwen-mlx-engine`), 11 GiB | +5–17% | instead of Sushi Cooler at 12 GiB: KLD 0.055 → 0.044, 1 GiB less RAM, prefill −4–6% ([round 7](docs/round7-drafters-and-engine.md)) |
 
 The rows down to 38.7 come from one matrix of five 400-token generations. Later rounds used longer generations, on which the deployed setup runs at 43.4 tok/s with the official build, 44.9 with 8 readers, and **47.1** with sushi `main` (a later session, where the 8-reader build measured 44.3); compare rows only within one benchmark.
 
@@ -76,12 +77,16 @@ What was tried and **not** adopted (details in `docs/`):
 | Budget 11.5 to avoid swap | no swap at 12 either: a full benchmark run wrote 7–18 MiB to disk at 12 GiB; decode −6 to −13% at 11.5 | keep 12 |
 | Expert read-ahead for Qwen4, written in a sushi fork (predict layer l+2's experts from layer l, read them in the background) | unmetered −7%; metered, one guess per row +0.6% (noise); no gain at a 9 GiB budget either | only ~22% of guessed experts get used, so the wrong reads cost what the right ones save |
 | sushi's deferred expert verify | 0% (34.1 vs 34.3 tok/s without MTP) | decode here is GPU-bound |
+| DFlash2 draft model ([RadixArk](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)), loaded through a sushi fork that adds causal blocks | math +6%, chat −19% against MTP | verifying 8 draft tokens costs 2.5× a decode step here, because every row routes ~8 more experts ([round 7](docs/round7-drafters-and-engine.md)) |
+| Longer MTP drafts (3–6 tokens) | −11% to −39% per token against 2 | MTP gets its 1st draft right ~95% of the time, its 3rd only ~30% |
+| Drafter on the Neural Engine | not built | the drafter is 7.4 of 51 ms per round and must wait for the previous verify: at most +17% even if it were free |
+| [DMTP](https://arxiv.org/abs/2611.37561) (MTP's first token + a block drafter) | estimated +5–15% | needs an adapter trained on ~250K sequences (8 GPUs); no checkpoint for this model |
 | Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
 | [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
 | [Strata](https://github.com/niko1221/strata) engine, built and run | read-ahead +2–3%, one-read-per-expert file +4% | sushi is ahead on decode and prefill like-for-like |
 | [nanoattention](https://github.com/justrach/nanoattention) | — | needs the whole model resident (48 GB+ RAM); its prefix-cache and n-gram-draft ideas are already in sushi |
 
-The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only about 14% of decode time with sushi `main` (5.4 of 39.6 ms per step); the rest is GPU work. sushi has no expert read-ahead for Qwen4 yet; a perfect one would add at most ~16% to decode, and prefill already reads at 5.9 GB/s against the SSD's ~7 GB/s. A read-ahead built and measured on this Mac gained nothing (table above).
+The lesson: on a 16 GB Mac the speed comes from the **expert-cache hit rate** (RAM budget, cache-aware routing) and from **speculative decoding**, not from the engine's I/O tricks. SSD fills are only about 14% of decode time with sushi `main` (5.4 of 39.6 ms per step); the rest is GPU work. sushi has no expert read-ahead for Qwen4 yet; a perfect one would add at most ~16% to decode, and prefill already reads at 5.9 GB/s against the SSD's ~7 GB/s. A read-ahead built and measured on this Mac gained nothing (table above). The same cost explains why longer speculative drafts don't pay: each extra draft token is another row whose experts must be in RAM or read.
 
 ## Quick start
 
@@ -100,28 +105,29 @@ git clone https://github.com/jason-huanghao/qwen4-35b-16gb-mac && cd qwen4-35b-1
 
 Optional, the fastest build: `./scripts/build-sushi-main.sh` builds sushi `main` at the measured commit (59c28a5, 1.9.3-dev2) into `~/src/sushi-main`, and the serve script then prefers it. It has the 8 SSD readers from the merged PR plus newer Qwen4 kernels: about +6% decode and +2–3% prefill over 1.9.2 with 8 readers. Once Homebrew ships sushi 1.9.3, `brew upgrade sushi` should give the same. The older route, `./scripts/build-sushi-8readers.sh`, builds 1.9.2 with one 9-line patch (`patches/`) so the reader count can be set.
 
-The serve script tries a 12 GiB budget, then 11.5, then 11, because sushi refuses a load that doesn't fit the RAM free at that moment. It prints which sushi it uses. Overrides: `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`, `MAIN`, `FAST`, `PREFIX_MEM`.
+The serve script steps the budget down until a load fits, because sushi refuses a load that doesn't fit the RAM free at that moment: 11, 10.5, then 10 GiB on the MLX engine (sushi 1.9.3+), or 12, 11.5, then 11 on Sushi Cooler (sushi 1.9.2, or `ENGINE=cooler`). It prints which sushi and engine it uses. Overrides: `ENGINE`, `BUDGET`, `CTX`, `CHUNK`, `BIAS`, `PORT`, `READERS`, `SUSHI`, `MAIN`, `FAST`, `PREFIX_MEM`.
 
 **No SSD writes for the prompt cache.** By default sushi saves every new prompt prefix to `~/.sushi/kv-cache` on the SSD (up to 20 GB), so an agent session keeps rewriting the disk. The script passes `--prefix-cache-disk 0` and keeps prefixes in RAM instead (`--prefix-cache-mem 512MB`, `PREFIX_MEM` to change). A 23k-token conversation took 510 MB (267 MB of it the fixed model state), so 512 MB holds one up to about 23k tokens; a longer one is read again (about 27 s at 23k). Measured: a repeated 5.8k-token agent prompt drops from 8.3 s to 1.4 s, and three requests wrote 4 MiB to disk in total. Model weights are only read from the SSD, which does not wear it. A 1 GB RAM cap pushed about 600 MiB into swap, which is SSD writing again, so 512 MB is the default. If you used an earlier version of this script, `rm -rf ~/.sushi/kv-cache` frees the space.
 
-The flags it runs:
+The flags it runs with sushi 1.9.3+ (on 1.9.2: `--memory-budget-gb 12` and no `--qwen-mlx-engine`):
 
 ```bash
 sushi serve --model ~/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw --port 12345 \
-  --memory-budget-gb 12 --ctx-size 32768 --kv-quant 8 --qwen-gdn 16 --mtp-head-kv-quant \
-  --mtp --expert-cache-bias low --prefill-chunk-max 2048
+  --memory-budget-gb 11 --qwen-mlx-engine --ctx-size 32768 --kv-quant 8 --qwen-gdn 16 --mtp-head-kv-quant \
+  --mtp --expert-cache-bias low --prefill-chunk-max 2048 --prefix-cache-disk 0 --prefix-cache-mem 512MB
 ```
 
 | Flag | Why |
 |---|---|
-| `--memory-budget-gb 12` | total RAM cap; experts that don't fit stay on the SSD |
+| `--memory-budget-gb 11` | total RAM cap; experts that don't fit stay on the SSD (12 does not fit on the MLX engine) |
+| `--qwen-mlx-engine` | sushi's MLX engine instead of Sushi Cooler: decode +5–17% and KLD 0.044 on sushi 1.9.3+ (+4% on 1.9.2) |
 | `--mtp` | native MTP head: +49% decode, output identical to exact |
 | `--expert-cache-bias low` | prefer experts already in RAM: +34% on top of MTP, KLD 0.049 |
 | `--ctx-size 32768 --kv-quant 8` | 8-bit KV cache, enough context for agent work |
 | `--qwen-gdn 16 --mtp-head-kv-quant` | memory trims that leave more room for experts |
 | `--prefill-chunk-max 2048` | without it 32k context does not fit next to a 12 GiB expert budget |
 
-`config/sushi-model-settings.json` holds the same values for `~/.sushi/model-settings.json` (replace `<you>`), so the built-in web UI at `http://127.0.0.1:12345/chat` uses them too.
+`config/sushi-model-settings.json` holds the same values for `~/.sushi/model-settings.json` (replace `<you>`), so the built-in web UI at `http://127.0.0.1:12345/chat` uses them too. It is set for sushi 1.9.3+ (`qwen_cooler: false`, 11 GiB); on 1.9.2 remove `qwen_cooler` and set `memory_budget_gb` to 12.
 
 ## Use it from pi or any OpenAI-compatible agent
 
@@ -195,13 +201,13 @@ The bigger bill costs 4 cache slots per layer (98 instead of 102), which takes b
 
 | Path | What |
 |---|---|
-| `scripts/serve-qwen4-4bpw.sh` | serve with budget fallback 12 → 11.5 → 11 GiB |
+| `scripts/serve-qwen4-4bpw.sh` | serve with engine choice and budget fallback (MLX 11 → 10.5 → 10 GiB, Cooler 12 → 11.5 → 11) |
 | `scripts/build-sushi-main.sh` | build sushi `main` at the measured commit (fastest; no patch) |
 | `scripts/build-sushi-8readers.sh`, `patches/` | build sushi 1.9.2 with a settable SSD reader count |
 | `config/` | pi `models.json` / `settings.json`, sushi `model-settings.json` |
 | `bench/` | speed, prefill, KLD, quality and SSD scripts; `withserver.sh` boots a server around a client command |
 | `bench/results/` | logs and JSON behind every number here |
-| `docs/` | round 2 (flags, Splash) and round 3 (Strata, nanoattention, SSD readers) write-ups |
+| `docs/` | round 2 (flags, Splash), round 3 (Strata, nanoattention, SSD readers) and round 7 (DFlash2, DMTP, Neural Engine, MLX engine) write-ups |
 
 ## Caveats
 
