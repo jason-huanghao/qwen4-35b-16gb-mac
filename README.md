@@ -1,4 +1,4 @@
-# A 35B model on a 16 GB Mac: Qwen4-35B-A3B 4bpw at 40+ tok/s
+# A 35B model on a 16 GB Mac: Qwen4-35B-A3B 4bpw at ~50 tok/s
 
 Run **Qwen4-35B-A3B** (a 35B mixture-of-experts model, ~3B active per token) at its **4-bit** quality on a **16 GB Apple Silicon Mac**, as an everyday local model for chat and for coding agents such as [pi](https://github.com/earendil-works/pi).
 
@@ -50,7 +50,7 @@ needs the Xcode command-line tools): it builds a newer sushi that decodes about 
 命令行工具）：它会编译更新的 sushi，在作者的机器上解码快约 6–10%。
 ```
 
-## How it got from 18.9 to 40+ tok/s
+## How it got from 18.9 to ~50 tok/s
 
 | Step | Decode tok/s | What it does |
 |---|---:|---|
@@ -80,7 +80,7 @@ What was tried and **not** adopted (details in `docs/`):
 | DFlash2 draft model ([RadixArk](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)), loaded through a sushi fork that adds causal blocks | math +6%, chat −19% against MTP | verifying 8 draft tokens costs 2.5× a decode step here, because every row routes ~8 more experts ([round 7](docs/round7-drafters-and-engine.md)) |
 | Longer MTP drafts (3–6 tokens) | −11% to −39% per token against 2 | MTP gets its 1st draft right ~95% of the time, its 3rd only ~30% |
 | Drafter on the Neural Engine (Core ML) | built, measured | its body takes 4.1 ms on the ANE against 2.9 ms on sushi's GPU path, and about 1 in 6 ANE calls stalls for ~480 ms while the GPU decodes |
-| [DMTP](https://arxiv.org/abs/2611.37561) (MTP's first token + a block drafter) | estimated +5–15% | needs an adapter trained on ~250K sequences (8 GPUs); no checkpoint for this model |
+| [DMTP](https://arxiv.org/abs/2611.37561) (MTP's first token + a block drafter) | estimated: math +25%, code even, chat −30% | a checkpoint exists ([Piggy12/Qwen4-35B-A3B-dmtp](https://huggingface.co/Piggy12/Qwen4-35B-A3B-dmtp)) but needs a new drafter in sushi; its short chat drafts (2.6 tokens per verify) lose to MTP |
 | Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
 | [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
 | [Strata](https://github.com/niko1221/strata) engine, built and run | read-ahead +2–3%, one-read-per-expert file +4% | sushi is ahead on decode and prefill like-for-like |

@@ -118,16 +118,22 @@ between MLX and Core ML every round. Not adopted.
 
 ## 5. DMTP, estimated
 
-DMTP needs a trained adapter that feeds MTP's hidden state into the drafter. No checkpoint exists for this model. The
-paper trained it on about 250K sequences on 8 GPUs, which is out of reach on this Mac.
+DMTP needs a trained adapter that feeds MTP's hidden state into the drafter. The authors released one for this model on
+2026-12-04: [Piggy12/Qwen4-35B-A3B-dmtp](https://huggingface.co/Piggy12/Qwen4-35B-A3B-dmtp) (718 MB, 359M parameters),
+so no training is needed. It is a different drafter from RadixArk's DFlash2, though: hyper-connections (4 streams),
+partial rotary positions, a gated attention output, target features from layers 0/10/20/30/39, and a rank-256 adapter
+from the MTP hidden state into the first draft slot. sushi `main` loads none of this.
 
-Estimate from the numbers above:
+The model card's tokens per verify (bonus token included), against what an 8-row round costs here (about 78 ms: 68 ms
+verify, 7 ms drafter, 3 ms MTP head):
 
-- the paper's +13–28% tokens per verify over DFlash, applied to this Mac: about 4.1–4.6 tokens per 8-row round;
-- a round costs about 79 ms: 68 ms verify, 7.4 ms drafter and about 3 ms for the MTP head;
-- that gives about 52–59 tok/s, against about 50 for the MLX engine with MTP.
+| Workload | DMTP tokens per verify | DMTP, estimated tok/s | MTP today, tok/s |
+|---|---:|---:|---:|
+| GSM8K (math) | 4.62 | ~59 | ~47 |
+| HumanEval (code) | 3.82 | ~49 | ~50 |
+| Alpaca (chat) | 2.62 | ~34 | ~50 |
 
-So DMTP might add 5–15% here, if someone trains the adapter.
+So DMTP would pay only for math, and only if sushi picked the drafter per request. Not ported.
 
 ## 6. Adopted: sushi's MLX engine (`--qwen-mlx-engine`) at 11 GiB
 
