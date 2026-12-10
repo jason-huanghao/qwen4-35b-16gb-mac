@@ -57,23 +57,64 @@ Against MTP (`bench/dflash.sh`, two interleaved rounds):
 
 DFlash2 wins on math by about 6% and loses on chat by about 19%. Not adopted.
 
-## 4. Why the Neural Engine does not help
+sushi's own [PR #595](https://github.com/beamivalice/sushi/pull/595) (open, by the maintainer) already loads this
+drafter natively on Sushi Cooler, causal blocks included, with a 4-bit drafter. So the fork branch was not sent as a
+second PR. Its build (head f072669, base 233 commits behind main), Cooler at 12 GiB, same binary, two interleaved rounds
+(`bench/pr595.sh`):
 
-Time per DFlash2 round (`SUSHI_DFLASH_TRACE`):
+| Setup | Chat decode tok/s | Math, thinking on, tok/s | Tokens per verify |
+|---|---:|---:|---:|
+| PR #595, `--mtp` | 40.1 / 43.1 | 37.4 / 39.0 | 2.6 / 2.15 |
+| PR #595, `--drafter` DFlash2 | 32.6 / 33.1 | 42.7 / 43.8 | 2.8 / 2.9 |
 
-| Width | Drafter forward | Draft head | GPU verify | Whole round |
+The same picture: +14% on math, −20% on chat, and both below the MLX engine with MTP on sushi main.
+
+## 4. The drafter on the Neural Engine
+
+The drafter ran on the GPU, through sushi's MLX/Metal code. MLX cannot use the Neural Engine (ANE); apps reach the ANE
+only through Core ML. So `ane/dflash2_coreml.py` rebuilds the drafter's body in PyTorch from `src/dflash.zig` and
+converts it to Core ML. The body is the 5 layers with their dynamic convolutions, causal block of 8 rows and the
+sliding-window context of 2047 rows. The draft head stays on the GPU: it needs the big model's 248k-row output head.
+
+Making it run on the ANE took three changes:
+
+- **fp16 range.** Layer 0's MLP writes values up to 1.3·10⁷ into a few residual channels, and fp16 overflows at 65504.
+  The Core ML model carries the residual stream divided by 1024 and scales the SwiGLU input. Against fp32 PyTorch the
+  ANE output then agrees to a row cosine of 0.99995 (fp16) and 0.998 (int8 weights). int4 weights break it (cosine 0.64).
+- **Scales on activations, not on weights.** Folded into int8 weights, the scales fell into fp16 subnormals, which the
+  ANE flushes to zero.
+- **No K/V copies for GQA.** Repeating the 2 KV heads for 16 query heads made the attention 8× larger. Grouping the
+  queries per KV head instead cut the GPU time from 7.1 to 5.1 ms.
+
+Every op runs on the ANE (Core ML compute plan). Time for one body forward, int8, on an idle machine:
+
+| Context window | ANE | GPU via Core ML | CPU | sushi's MLX body (`SUSHI_DFLASH_TRACE`) |
 |---|---:|---:|---:|---:|
-| adaptive | 2.9 ms | 4.4 ms | 43.2 ms | 51.3 ms |
-| 8 rows | 2.9 ms | 4.5 ms | 68.3 ms | 76.5 ms |
+| 2047 rows (the drafter's own) | 4.1 ms | 5.1 ms | 6.2 ms | 2.9 ms |
+| 255 rows (would change its output) | 2.5 ms | 4.0 ms | 5.1 ms | – |
 
-- **The drafter is a small share.** It is 10–14% of a round. Even a free drafter would make DFlash2 at most about 17%
-  faster.
-- **It cannot run alongside the GPU.** Each block starts from the token the previous verify accepted, and conditions on
-  the big model's hidden states at that token. So the drafter always waits for the GPU, and the GPU then waits for it.
-- **It would not be free on the ANE.** The ANE would stream the drafter's weights at a fraction of the GPU's bandwidth,
-  and it would need its own copy of the 248k-row output head. That copy takes RAM away from the expert cache.
+The attention over 2047 rows of context is the ANE's slow part. Keeping that context in Core ML state rather than
+passing it in each call did not change that.
 
-Not built.
+Then the ANE body ran back to back while sushi decoded on the GPU (`bench/ane_contention.sh`; MLX engine 11 GiB + MTP,
+interleaved, 4 pairs):
+
+- **GPU decode:** 53.3 → 51.8, 52.5 → 51.4, 52.3 → 49.7 and 46.5 → 47.1 tok/s. About 2% slower, so sharing memory
+  bandwidth costs the GPU little.
+- **ANE latency:** the median stays at 5.4 ms, but 14–20% of the calls take about 480 ms. Those calls are 93–96% of the
+  ANE's time. Alone, the ANE had none above 20 ms. There was no swapping.
+
+So the ANE is not a way to make DFlash2 pay here:
+
+- **Every round waits for it.** Each block starts from the token the previous verify accepted, so the drafter cannot run
+  alongside the verify that feeds it.
+- **It is slower than the GPU.** The ANE takes 4.1 ms where sushi's GPU takes 2.9 ms.
+- **It stalls under GPU load.** About one call in six takes half a second.
+- **It saves too little to matter.** Even a free drafter body would lift DFlash2 by about 6% (2.9 of 51 ms per round).
+  That leaves it below MTP on chat.
+
+Using it from sushi would also need a Zig → Objective-C → Core ML bridge, and the context K/V would have to cross
+between MLX and Core ML every round. Not adopted.
 
 ## 5. DMTP, estimated
 

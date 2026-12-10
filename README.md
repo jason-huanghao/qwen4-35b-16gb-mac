@@ -79,7 +79,7 @@ What was tried and **not** adopted (details in `docs/`):
 | sushi's deferred expert verify | 0% (34.1 vs 34.3 tok/s without MTP) | decode here is GPU-bound |
 | DFlash2 draft model ([RadixArk](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)), loaded through a sushi fork that adds causal blocks | math +6%, chat −19% against MTP | verifying 8 draft tokens costs 2.5× a decode step here, because every row routes ~8 more experts ([round 7](docs/round7-drafters-and-engine.md)) |
 | Longer MTP drafts (3–6 tokens) | −11% to −39% per token against 2 | MTP gets its 1st draft right ~95% of the time, its 3rd only ~30% |
-| Drafter on the Neural Engine | not built | the drafter is 7.4 of 51 ms per round and must wait for the previous verify: at most +17% even if it were free |
+| Drafter on the Neural Engine (Core ML) | built, measured | its body takes 4.1 ms on the ANE against 2.9 ms on sushi's GPU path, and about 1 in 6 ANE calls stalls for ~480 ms while the GPU decodes |
 | [DMTP](https://arxiv.org/abs/2611.37561) (MTP's first token + a block drafter) | estimated +5–15% | needs an adapter trained on ~250K sequences (8 GPUs); no checkpoint for this model |
 | Looped reasoning (2 passes) | same score on 20 tasks, 29% slower | off |
 | [Splash](https://github.com/incoai/splash) engine (GGUF Q4_K_M + DFlash2) | prefill 1.5–2×, decode −36% | sushi wins for agent work, where answers dominate |
@@ -207,6 +207,7 @@ The bigger bill costs 4 cache slots per layer (98 instead of 102), which takes b
 | `config/` | pi `models.json` / `settings.json`, sushi `model-settings.json` |
 | `bench/` | speed, prefill, KLD, quality and SSD scripts; `withserver.sh` boots a server around a client command |
 | `bench/results/` | logs and JSON behind every number here |
+| `ane/` | round 7 Core ML port of the DFlash2 drafter body for the Neural Engine (convert, parity, timing) |
 | `docs/` | round 2 (flags, Splash), round 3 (Strata, nanoattention, SSD readers) and round 7 (DFlash2, DMTP, Neural Engine, MLX engine) write-ups |
 
 ## Caveats

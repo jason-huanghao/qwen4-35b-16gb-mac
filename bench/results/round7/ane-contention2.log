@@ -1,0 +1,8 @@
+{"tag": "ane_off_1", "decode_tok_s": 52.32, "tokens": 2000, "wall_tok_s": 47.78, "draft_accept": null, "per_prompt": [59.4, 51.1, 48.8, 46.1, 59.1], "prompt_n": 4940, "prompt_tok_s": 770.4}
+{"tag": "ane_on_1", "decode_tok_s": 49.66, "tokens": 1999, "wall_tok_s": 45.28, "draft_accept": null, "per_prompt": [57.2, 52.2, 49.2, 39.1, 55.0], "prompt_n": 4940, "prompt_tok_s": 755.8}
+ane-loop CPU_AND_NE w2047 int8 n=677 median 5.49 ms p75 6.01 p90 475.78 >20ms 14.0% >100ms 14.0% share of time in >100ms calls 93.4%
+{"tag": "ane_off_2", "decode_tok_s": 46.45, "tokens": 1983, "wall_tok_s": 42.82, "draft_accept": null, "per_prompt": [53.5, 43.9, 40.5, 41.5, 57.1], "prompt_n": 4940, "prompt_tok_s": 655.0}
+{"tag": "ane_on_2", "decode_tok_s": 47.09, "tokens": 2000, "wall_tok_s": 43.1, "draft_accept": null, "per_prompt": [56.2, 47.0, 42.0, 39.5, 55.6], "prompt_n": 4940, "prompt_tok_s": 764.7}
+ane-loop CPU_AND_NE w2047 int8 n=523 median 5.49 ms p75 5.66 p90 483.90 >20ms 19.7% >100ms 19.7% share of time in >100ms calls 95.7%
+fill_gbps=3.79 hits=741/762 avg_per_round=2.00 per_draft_pct=66.7% runtime_disabled=false 
+total = 2048.00M  used = 1241.50M  free = 806.50M  (encrypted)

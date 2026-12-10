@@ -1,0 +1,30 @@
+{"tag": "p595_mtp_1", "decode_tok_s": 40.13, "tokens": 2000, "wall_tok_s": 37.22, "draft_accept": null, "per_prompt": [45.8, 41.0, 37.9, 34.7, 43.2], "prompt_n": 4940, "prompt_tok_s": 733.9}
+{"tag": "p595_mtp_1", "tokens": 997, "wall_tok_s": 37.42}
+fill_gbps=3.40 hits=967/991 avg_per_round=2.00 per_draft_pct=49.3% runtime_disabled=false 
+total = 2048.00M  used = 1221.00M  free = 827.00M  (encrypted)
+0.092 [spec] Qwen3.8-Flash-Next decodes with MTP (DFlash2: --drafter <path>)
+1.244 [qwen4] forwards: on Sushi Cooler, the engine of our own
+mtp 1 rounds=1151 tokens_per_verify=2.60
+{"tag": "p595_df_1", "decode_tok_s": 32.62, "tokens": 2000, "wall_tok_s": 30.51, "draft_accept": null, "per_prompt": [32.6, 30.0, 32.0, 29.3, 41.8], "prompt_n": 4940, "prompt_tok_s": 714.7}
+{"tag": "p595_df_1", "tokens": 993, "wall_tok_s": 42.74}
+fill_gbps=3.49 hits=1069/1086 avg_per_round=2.51 per_draft_pct=62.6% runtime_disabled=false 
+total = 2048.00M  used = 1273.50M  free = 774.50M  (encrypted)
+0.583 [qwen4] forwards: on Sushi Cooler, the engine of our own
+1.158 [dflash] loaded 5 layers, hidden=2048, block_size=8, causal=true, targets={ 19, 23, 27, 31, 35 }, weights=4-bit/gs128
+1.158 [spec] Qwen3.8-Flash-Next decodes with DFlash2 (2..8 rows per round; --drafter outranks MTP, --no-drafter selects it)
+df 1 rounds=557 tokens_per_verify=2.83
+{"tag": "p595_mtp_2", "decode_tok_s": 43.07, "tokens": 1960, "wall_tok_s": 39.49, "draft_accept": null, "per_prompt": [49.1, 42.2, 38.5, 39.8, 47.5], "prompt_n": 4940, "prompt_tok_s": 732.7}
+{"tag": "p595_mtp_2", "tokens": 933, "wall_tok_s": 39.04}
+fill_gbps=2.43 hits=558/565 avg_per_round=1.01 per_draft_pct=79.6% runtime_disabled=false 
+total = 2048.00M  used = 1273.50M  free = 774.50M  (encrypted)
+0.098 [spec] Qwen3.8-Flash-Next decodes with MTP (DFlash2: --drafter <path>)
+0.593 [qwen4] forwards: on Sushi Cooler, the engine of our own
+mtp 2 rounds=1319 tokens_per_verify=2.15
+{"tag": "p595_df_2", "decode_tok_s": 33.12, "tokens": 2000, "wall_tok_s": 30.89, "draft_accept": null, "per_prompt": [33.1, 29.7, 32.5, 29.6, 44.2], "prompt_n": 4940, "prompt_tok_s": 718.3}
+{"tag": "p595_df_2", "tokens": 972, "wall_tok_s": 43.79}
+fill_gbps=3.47 hits=892/910 avg_per_round=2.57 per_draft_pct=59.8% runtime_disabled=false 
+total = 2048.00M  used = 1273.50M  free = 774.50M  (encrypted)
+0.574 [qwen4] forwards: on Sushi Cooler, the engine of our own
+1.136 [dflash] loaded 5 layers, hidden=2048, block_size=8, causal=true, targets={ 19, 23, 27, 31, 35 }, weights=4-bit/gs128
+1.137 [spec] Qwen3.8-Flash-Next decodes with DFlash2 (2..8 rows per round; --drafter outranks MTP, --no-drafter selects it)
+df 2 rounds=521 tokens_per_verify=2.92
