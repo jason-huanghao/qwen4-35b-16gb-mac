@@ -1,13 +1,15 @@
 #!/bin/zsh
 # usage: withserver.sh <tag> "<client command>" [sushi serve flags...]
-# Boots sushi (official build, or $SUSHI) on the 4bpw pack, runs the client command against it, then stops it.
+# Boots sushi (the one on the PATH, or $SUSHI) on the 4bpw pack ($MODEL), runs the client command against it, then
+# stops it. With PORT set, pass the same port to the client.
 cd ${0:a:h}
 tag=$1 cmd=$2; shift 2
-model=$HOME/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw
-port=12345
+model=${MODEL:-$HOME/.sushi/models/beamster/Qwen4-35B-A3B-Sushi-STQ-4bpw}
+port=${PORT:-12345}
+sushi=${SUSHI:-${commands[sushi]:-/opt/homebrew/bin/sushi}}
 if lsof -nP -iTCP:$port -sTCP:LISTEN >/dev/null; then echo "$tag: port $port busy"; exit 1; fi
 rm -f srv-$tag.log
-${SUSHI:-/opt/homebrew/bin/sushi} serve --model $model --port $port --temp 0 --prefix-cache-disk 0 \
+$sushi serve --model $model --port $port --temp 0 --prefix-cache-disk 0 \
   --log-file $PWD/srv-$tag.log "$@" > srv-$tag.out 2>&1 &
 pid=$!
 trap 'kill -TERM $pid 2>/dev/null; wait $pid 2>/dev/null' EXIT INT TERM

@@ -1,0 +1,97 @@
+bench.sh: Mac Studio, no cooldown
+bench.sh: thermal pressure level 0 (0 nominal, 1 moderate, 2 heavy, 3 trapping, 4 sleeping) at the boot
+[mem] GPU floor 11150 MB (system GPU in use 11150 MB, GPU active 0 MB + cache 0 MB)
+[bench] code corpus: 38720 tokens, model Qwen4-35B-A3B-Uncensored-Sushi-STQ-4bpw
+[bench] code 4096 ladder: restored 0, new 4096, prefill 1308 tok/s, ttft 3.27 s, decode 40.4 tok/s, mode mtp, gpu 1159 MHz Nominal
+[bench] code 4096 repeat: restored 4065, new 31, prefill 68 tok/s, ttft 0.63 s, decode 46.7 tok/s, mode mtp, gpu 0 MHz Nominal
+[bench] code 4096 repeat: restored 4065, new 31, prefill 70 tok/s, ttft 0.60 s, decode 46.5 tok/s, mode mtp, gpu 0 MHz Nominal
+[bench] code 8192 ladder: restored 4065, new 4127, prefill 1450 tok/s, ttft 3.11 s, decode 0.0 tok/s, mode mtp, gpu 1228 MHz Nominal
+[bench] code 16384 ladder: restored 8161, new 8223, prefill 2070 tok/s, ttft 4.25 s, decode 43.7 tok/s, mode mtp, gpu 1602 MHz Nominal
+[bench] code 16384 repeat: restored 16353, new 31, prefill 63 tok/s, ttft 0.88 s, decode 43.1 tok/s, mode mtp, gpu 0 MHz Nominal
+[bench] code 16384 repeat: restored 16353, new 31, prefill 66 tok/s, ttft 0.79 s, decode 42.9 tok/s, mode mtp, gpu 0 MHz Nominal
+[bench] code 24576 ladder: restored 16353, new 8223, prefill 1921 tok/s, ttft 4.67 s, decode 0.0 tok/s, mode mtp, gpu 1602 MHz Nominal
+[bench] code 32768 ladder: restored 24545, new 8223, prefill 1994 tok/s, ttft 4.60 s, decode 42.3 tok/s, mode mtp, gpu 1600 MHz Nominal
+[bench] code 32768 repeat: restored 32737, new 31, prefill 50 tok/s, ttft 1.26 s, decode 41.3 tok/s, mode mtp, gpu 0 MHz Nominal
+[bench] code 32768 repeat: restored 32737, new 31, prefill 50 tok/s, ttft 1.14 s, decode 41.6 tok/s, mode mtp, gpu 1269 MHz Nominal
+[bench] arms cooldown: 0 s (no fanctl)
+[bench] prose corpus: 34423 tokens, model Qwen4-35B-A3B-Uncensored-Sushi-STQ-4bpw
+[bench] prose 4096 ladder: restored 0, new 4096, prefill 1403 tok/s, ttft 2.97 s, decode 44.2 tok/s, mode mtp, gpu 1285 MHz Nominal
+[bench] prose 4096 repeat: restored 4065, new 31, prefill 113 tok/s, ttft 0.38 s, decode 58.1 tok/s, mode mtp, gpu 1600 MHz Nominal
+[bench] prose 4096 repeat: restored 4065, new 31, prefill 162 tok/s, ttft 0.30 s, decode 56.6 tok/s, mode mtp, gpu 1619 MHz Nominal
+[bench] prose 8192 ladder: restored 4065, new 4127, prefill 1566 tok/s, ttft 2.76 s, decode 0.0 tok/s, mode mtp, gpu 1312 MHz Nominal
+[bench] prose 16384 ladder: restored 8161, new 8223, prefill 2302 tok/s, ttft 3.74 s, decode 53.8 tok/s, mode mtp, gpu 1603 MHz Nominal
+[bench] prose 16384 repeat: restored 16353, new 31, prefill 163 tok/s, ttft 0.48 s, decode 61.3 tok/s, mode mtp, gpu 1620 MHz Nominal
+[bench] prose 16384 repeat: restored 16353, new 31, prefill 176 tok/s, ttft 0.39 s, decode 68.3 tok/s, mode mtp, gpu 1620 MHz Nominal
+[bench] prose 24576 ladder: restored 16353, new 8223, prefill 2225 tok/s, ttft 3.96 s, decode 0.0 tok/s, mode mtp, gpu 1600 MHz Nominal
+[bench] prose 32768 ladder: restored 24545, new 8223, prefill 2335 tok/s, ttft 3.87 s, decode 60.0 tok/s, mode mtp, gpu 1604 MHz Nominal
+[bench] prose 32768 repeat: restored 32737, new 31, prefill 195 tok/s, ttft 0.69 s, decode 66.5 tok/s, mode mtp, gpu 1620 MHz Nominal
+[bench] prose 32768 repeat: restored 32737, new 31, prefill 224 tok/s, ttft 0.52 s, decode 74.3 tok/s, mode mtp, gpu 1620 MHz Nominal
+# Qwen4-35B-A3B-Uncensored-Sushi-STQ-4bpw bench (Sushi 2.0.0-preview3)
+
+Commit `977c97c2`, binary SHA-256 `239455070a48ad6e` (built 2026-12-25 21:39:27). Hardware: Apple M5 Max 64 GB, AC power, ReleaseFast, `taskpolicy -a`, GPU lock `bench-g4-grouped`, 2026-12-25.
+
+Server flags: --memory-budget-gb 12 --ctx-size 40960. Private SSD prefix cache, one model per server, no cooldown (a Mac Studio does not throttle).
+
+GPU clock, sampled every 500 ms: median 1602 MHz, minimum 813 MHz over 89 busy samples; thermal pressure seen: Nominal.
+
+Protocol: token ids on `/v1/completions`, greedy, `ignore_eos`, 128 decoded tokens a sample (128 on prose). The code arm is one fixed seeded TypeScript corpus; the prose arm is Pride and Prejudice (public domain), where speculative acceptance is lower. Each arm runs in turn on the same server: the 4k request is cold; each later request restores the previous prompt-end point. A decode rung's samples 2 and 3 run right after its ladder request, and the first request counts. The server's own prefill time, the restore time (logged apart) taken out; TTFT is the request wall time minus its decode time. The server's default speculative mode stays on. The server idled 0 s between the arms (die not read).
+
+## Decode (tok/s)
+
+| Rung | Code 1 | Code 2 | Code 3 | Code median | Code mode | Code MHz | Code pressure | Prose 1 | Prose 2 | Prose 3 | Prose median | Prose mode | Prose MHz | Prose pressure | Prose / code |
+|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|---:|---|---:|---|---:|
+| 4k | 40.4 | 46.7 | 46.5 | 46.5 | mtp | 1159 | Nominal | 44.2 | 58.1 | 56.6 | 56.6 | mtp | 1600 | Nominal | 1.22 |
+| 16k | 43.7 | 43.1 | 42.9 | 43.1 | mtp | 1602 | Nominal | 53.8 | 61.3 | 68.3 | 61.3 | mtp | 1620 | Nominal | 1.42 |
+| 32k | 42.3 | 41.3 | 41.6 | 41.6 | mtp | 1435 | Nominal | 60.0 | 66.5 | 74.3 | 66.5 | mtp | 1620 | Nominal | 1.60 |
+
+## Prefill by window, code (tok/s)
+
+| Window | Restored | New | Prefill tok/s | Restore ms | TTFT s | GPU MHz | Pressure | CPU mJ/t | CPU ms/t | Minstr/t | GPU mJ/t | GPU mean MHz |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 0 to 4,096 | 0 | 4,096 | 1,308 | 0 | 3.27 | 1159 | Nominal | n/a | n/a | n/a | n/a | n/a |
+| 4,065 to 8,192 | 4,065 | 4,127 | 1,450 | 74 | 3.11 | 1228 | Nominal | n/a | n/a | n/a | 8.7 | 1216 |
+| 8,161 to 16,384 | 8,161 | 8,223 | 2,070 | 106 | 4.25 | 1602 | Nominal | n/a | n/a | n/a | n/a | n/a |
+| 16,353 to 24,576 | 16,353 | 8,223 | 1,921 | 196 | 4.67 | 1602 | Nominal | n/a | n/a | n/a | 12.7 | 1463 |
+| 24,545 to 32,768 | 24,545 | 8,223 | 1,994 | 276 | 4.60 | 1600 | Nominal | n/a | n/a | n/a | n/a | n/a |
+
+## Prefill by window, prose (tok/s)
+
+| Window | Restored | New | Prefill tok/s | Restore ms | TTFT s | GPU MHz | Pressure | CPU mJ/t | CPU ms/t | Minstr/t | GPU mJ/t | GPU mean MHz |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 0 to 4,096 | 0 | 4,096 | 1,403 | 0 | 2.97 | 1285 | Nominal | n/a | n/a | n/a | n/a | n/a |
+| 4,065 to 8,192 | 4,065 | 4,127 | 1,566 | 64 | 2.76 | 1312 | Nominal | n/a | n/a | n/a | 10.3 | 1349 |
+| 8,161 to 16,384 | 8,161 | 8,223 | 2,302 | 95 | 3.74 | 1603 | Nominal | n/a | n/a | n/a | n/a | n/a |
+| 16,353 to 24,576 | 16,353 | 8,223 | 2,225 | 181 | 3.96 | 1600 | Nominal | n/a | n/a | n/a | 13.2 | 1552 |
+| 24,545 to 32,768 | 24,545 | 8,223 | 2,335 | 274 | 3.87 | 1604 | Nominal | n/a | n/a | n/a | n/a | n/a |
+
+## Decode energy per token
+
+Energy per token (p = prefill, d = decode): CPU mJ, CPU ms and Minstr (millions of instructions) are this process's own work, cut where the prefill ends; the GPU cells are the whole machine's GPU energy over a request that is only a prefill, or a decode repeat (its restore and short prefill included), beside its mean GPU MHz. GPU energy per token rises with the GPU clock and is a record, not a quality or efficiency score.
+CPU energy unavailable: the server is another process; --model loads it in this one.
+
+Decode energy per token, code arm (median of the rung's samples):
+
+| Rung | CPU mJ/t | CPU ms/t | Minstr/t | GPU mJ/t | GPU mean MHz |
+|---|---:|---:|---:|---:|---:|
+| 4k | n/a | n/a | n/a | 199.8 | 1281 |
+| 16k | n/a | n/a | n/a | 182.0 | 1221 |
+| 32k | n/a | n/a | n/a | 210.0 | 1268 |
+
+Decode energy per token, prose arm (median of the rung's samples):
+
+| Rung | CPU mJ/t | CPU ms/t | Minstr/t | GPU mJ/t | GPU mean MHz |
+|---|---:|---:|---:|---:|---:|
+| 4k | n/a | n/a | n/a | 358.5 | 1526 |
+| 16k | n/a | n/a | n/a | 331.3 | 1581 |
+| 32k | n/a | n/a | n/a | 322.5 | 1578 |
+
+## Summary rows
+
+Prefill is the window that ends at the rung; decode is the median of the samples. The code rows are the ones to compare across releases.
+
+| Sushi |  | 4k | 16k | 32k |
+|---|---|---:|---:|---:|
+| **Qwen4-35B-A3B-Uncensored-Sushi-STQ-4bpw** | Prefill | 1,308 | 2,070 | 1,994 |
+|  | Decode | 46.5 | 43.1 | 41.6 |
+| **Qwen4-35B-A3B-Uncensored-Sushi-STQ-4bpw (prose)** | Prefill | 1,403 | 2,302 | 2,335 |
+|  | Decode | 56.6 | 61.3 | 66.5 |
